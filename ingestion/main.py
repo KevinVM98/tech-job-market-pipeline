@@ -7,10 +7,12 @@ from ingestion.analytics.gold import build_gold_outputs
 from ingestion.clients.arbeitnow import fetch_arbeitnow_jobs
 from ingestion.clients.remoteok import fetch_remoteok_jobs
 from ingestion.extractors.skills import extract_skill_mentions_for_jobs, load_skill_dictionary
+from ingestion.loaders.csv_writer import write_csv
 from ingestion.loaders.jsonl import write_jsonl
 from ingestion.loaders.local_json import build_bronze_path, generate_run_id, write_json
 from ingestion.normalization.arbeitnow import normalize_arbeitnow_jobs
 from ingestion.normalization.remoteok import normalize_remoteok_jobs
+from ingestion.reporting.skill_report import build_markdown_report, write_markdown_report
 
 
 def build_normalized_path(source: str, run_id: str) -> Path:
@@ -28,6 +30,14 @@ def build_skill_mentions_path(source: str, run_id: str) -> Path:
 
 def build_gold_path(table_name: str, run_id: str) -> Path:
     return Path("data/gold") / f"run_id={run_id}" / f"{table_name}.jsonl"
+
+
+def build_report_path(run_id: str) -> Path:
+    return Path("reports/generated") / f"run_id={run_id}" / "latest_skill_report.md"
+
+
+def build_report_csv_path(table_name: str, run_id: str) -> Path:
+    return Path("reports/generated") / f"run_id={run_id}" / f"{table_name}.csv"
 
 
 def ingest_source(
@@ -81,27 +91,40 @@ def write_gold_outputs(
     jobs: list[dict[str, Any]],
     skill_mentions: list[dict[str, Any]],
     run_id: str,
-) -> None:
+) -> dict[str, list[dict[str, Any]]]:
     gold_outputs = build_gold_outputs(
         jobs=jobs,
         skill_mentions=skill_mentions,
     )
 
     for table_name, records in gold_outputs.items():
-        output_path = build_gold_path(
+        jsonl_output_path = build_gold_path(
             table_name=table_name,
             run_id=run_id,
         )
 
         write_jsonl(
             records=records,
-            output_path=output_path,
+            output_path=jsonl_output_path,
+        )
+
+        csv_output_path = build_report_csv_path(
+            table_name=table_name,
+            run_id=run_id,
+        )
+
+        write_csv(
+            records=records,
+            output_path=csv_output_path,
         )
 
         print(f"{table_name} written.")
-        print(f"Records written: {len(records)}")
-        print(f"Output path: {output_path}")
+        print(f"JSONL records written: {len(records)}")
+        print(f"JSONL output path: {jsonl_output_path}")
+        print(f"CSV output path: {csv_output_path}")
         print("-" * 80)
+
+    return gold_outputs
 
 
 def main() -> None:
@@ -152,11 +175,27 @@ def main() -> None:
     all_normalized_jobs.extend(arbeitnow_normalized)
     all_skill_mentions.extend(arbeitnow_skill_mentions)
 
-    write_gold_outputs(
+    gold_outputs = write_gold_outputs(
         jobs=all_normalized_jobs,
         skill_mentions=all_skill_mentions,
         run_id=run_id,
     )
+
+    report_content = build_markdown_report(
+        run_id=run_id,
+        gold_outputs=gold_outputs,
+    )
+
+    report_path = build_report_path(run_id)
+
+    write_markdown_report(
+        content=report_content,
+        output_path=report_path,
+    )
+
+    print("Markdown report written.")
+    print(f"Report path: {report_path}")
+    print("-" * 80)
 
     print("Job market ingestion completed.")
 
