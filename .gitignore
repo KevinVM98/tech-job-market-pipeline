@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+.env
+data/bronze/
+data/normalized/
+data/silver/
+data/gold/
+
+*.pyc
+.DS_Store
+
+.vscode/
