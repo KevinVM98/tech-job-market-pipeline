@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: tech_job_market_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: job_market
+      POSTGRES_USER: job_market_user
+      POSTGRES_PASSWORD: job_market_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

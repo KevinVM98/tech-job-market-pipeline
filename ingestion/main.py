@@ -10,6 +10,7 @@ from ingestion.extractors.skills import extract_skill_mentions_for_jobs, load_sk
 from ingestion.loaders.csv_writer import write_csv
 from ingestion.loaders.jsonl import write_jsonl
 from ingestion.loaders.local_json import build_bronze_path, generate_run_id, write_json
+from ingestion.loaders.postgres import get_connection, load_pipeline_outputs
 from ingestion.normalization.arbeitnow import normalize_arbeitnow_jobs
 from ingestion.normalization.remoteok import normalize_remoteok_jobs
 from ingestion.reporting.skill_report import build_markdown_report, write_markdown_report
@@ -127,6 +128,27 @@ def write_gold_outputs(
     return gold_outputs
 
 
+def load_outputs_to_postgres(
+    normalized_jobs: list[dict[str, Any]],
+    skill_mentions: list[dict[str, Any]],
+    gold_outputs: dict[str, list[dict[str, Any]]],
+    run_id: str,
+) -> None:
+    with get_connection() as connection:
+        load_counts = load_pipeline_outputs(
+            connection=connection,
+            normalized_jobs=normalized_jobs,
+            skill_mentions=skill_mentions,
+            gold_outputs=gold_outputs,
+            run_id=run_id,
+        )
+
+    print("Postgres load completed.")
+    for table_name, rows_loaded in load_counts.items():
+        print(f"{table_name}: {rows_loaded} rows loaded")
+    print("-" * 80)
+
+
 def main() -> None:
     run_id = generate_run_id()
     skills = load_skill_dictionary()
@@ -196,6 +218,13 @@ def main() -> None:
     print("Markdown report written.")
     print(f"Report path: {report_path}")
     print("-" * 80)
+
+    load_outputs_to_postgres(
+        normalized_jobs=all_normalized_jobs,
+        skill_mentions=all_skill_mentions,
+        gold_outputs=gold_outputs,
+        run_id=run_id,
+    )
 
     print("Job market ingestion completed.")
 

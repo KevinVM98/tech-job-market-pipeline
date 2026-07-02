@@ -5,9 +5,12 @@ idna==3.18
 iniconfig==2.3.0
 packaging==26.2
 pluggy==1.6.0
+psycopg==3.3.4
+psycopg-binary==3.3.4
 Pygments==2.20.0
 pytest==9.1.1
 python-dotenv==1.2.2
 requests==2.34.2
 ruff==0.15.20
+tzdata==2026.2
 urllib3==2.7.0
