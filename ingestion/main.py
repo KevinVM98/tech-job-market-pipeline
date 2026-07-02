@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from ingestion.analytics.gold import build_gold_outputs
 from ingestion.clients.arbeitnow import fetch_arbeitnow_jobs
 from ingestion.clients.remoteok import fetch_remoteok_jobs
 from ingestion.extractors.skills import extract_skill_mentions_for_jobs, load_skill_dictionary
@@ -23,6 +24,10 @@ def build_skill_mentions_path(source: str, run_id: str) -> Path:
         / f"run_id={run_id}"
         / "job_skill_mentions.jsonl"
     )
+
+
+def build_gold_path(table_name: str, run_id: str) -> Path:
+    return Path("data/gold") / f"run_id={run_id}" / f"{table_name}.jsonl"
 
 
 def ingest_source(
@@ -72,9 +77,39 @@ def ingest_source(
     print("-" * 80)
 
 
+def write_gold_outputs(
+    jobs: list[dict[str, Any]],
+    skill_mentions: list[dict[str, Any]],
+    run_id: str,
+) -> None:
+    gold_outputs = build_gold_outputs(
+        jobs=jobs,
+        skill_mentions=skill_mentions,
+    )
+
+    for table_name, records in gold_outputs.items():
+        output_path = build_gold_path(
+            table_name=table_name,
+            run_id=run_id,
+        )
+
+        write_jsonl(
+            records=records,
+            output_path=output_path,
+        )
+
+        print(f"{table_name} written.")
+        print(f"Records written: {len(records)}")
+        print(f"Output path: {output_path}")
+        print("-" * 80)
+
+
 def main() -> None:
     run_id = generate_run_id()
     skills = load_skill_dictionary()
+
+    all_normalized_jobs: list[dict[str, Any]] = []
+    all_skill_mentions: list[dict[str, Any]] = []
 
     print("Starting job market ingestion.")
     print(f"Run ID: {run_id}")
@@ -96,6 +131,9 @@ def main() -> None:
         run_id=run_id,
     )
 
+    all_normalized_jobs.extend(remoteok_normalized)
+    all_skill_mentions.extend(remoteok_skill_mentions)
+
     arbeitnow_payload = fetch_arbeitnow_jobs()
     arbeitnow_normalized = normalize_arbeitnow_jobs(arbeitnow_payload["records"])
     arbeitnow_skill_mentions = extract_skill_mentions_for_jobs(
@@ -108,6 +146,15 @@ def main() -> None:
         payload=arbeitnow_payload,
         normalized_records=arbeitnow_normalized,
         skill_mentions=arbeitnow_skill_mentions,
+        run_id=run_id,
+    )
+
+    all_normalized_jobs.extend(arbeitnow_normalized)
+    all_skill_mentions.extend(arbeitnow_skill_mentions)
+
+    write_gold_outputs(
+        jobs=all_normalized_jobs,
+        skill_mentions=all_skill_mentions,
         run_id=run_id,
     )
 
