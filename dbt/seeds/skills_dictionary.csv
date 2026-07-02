@@ -1,0 +1,29 @@
+skill_name,category,synonyms,is_active
+Python,Language,python|python programming,true
+SQL,Language,sql,true
+PostgreSQL,Database,postgresql|postgres|psql,true
+MySQL,Database,mysql,true
+Airflow,Orchestration,airflow|apache airflow,true
+dbt,Transformation,dbt|data build tool,true
+Spark,Big Data,spark|apache spark|pyspark,true
+PySpark,Big Data,pyspark,true
+Snowflake,Warehouse,snowflake,true
+BigQuery,Warehouse,bigquery|google bigquery,true
+Redshift,Warehouse,redshift|amazon redshift,true
+AWS,Cloud,aws|amazon web services,true
+S3,Cloud Storage,s3|amazon s3,true
+Glue,Cloud Data,aws glue|glue,true
+Lambda,Cloud Compute,aws lambda|lambda,true
+Azure,Cloud,azure|microsoft azure,true
+GCP,Cloud,gcp|google cloud|google cloud platform,true
+Docker,DevOps,docker|docker compose,true
+Kubernetes,DevOps,kubernetes|k8s,true
+Terraform,IaC,terraform,true
+Git,Version Control,git,true
+GitHub Actions,CI/CD,github actions,true
+Kafka,Streaming,kafka|apache kafka,true
+Databricks,Data Platform,databricks,true
+Pandas,Python Library,pandas,true
+Power BI,BI,power bi|powerbi,true
+Tableau,BI,tableau,true
+REST API,API,rest api|restful api|apis|api,true

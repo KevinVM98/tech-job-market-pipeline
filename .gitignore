@@ -9,6 +9,13 @@ data/normalized/
 data/silver/
 data/gold/
 
+data/skill_mentions/
+data/bronze/
+data/normalized/
+data/skill_mentions/
+data/silver/
+data/gold/
+
 *.pyc
 .DS_Store
 

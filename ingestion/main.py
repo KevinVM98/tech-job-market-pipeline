@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from ingestion.clients.arbeitnow import fetch_arbeitnow_jobs
 from ingestion.clients.remoteok import fetch_remoteok_jobs
+from ingestion.extractors.skills import extract_skill_mentions_for_jobs, load_skill_dictionary
 from ingestion.loaders.jsonl import write_jsonl
 from ingestion.loaders.local_json import build_bronze_path, generate_run_id, write_json
 from ingestion.normalization.arbeitnow import normalize_arbeitnow_jobs
@@ -14,10 +16,20 @@ def build_normalized_path(source: str, run_id: str) -> Path:
     return Path("data/normalized") / f"source={source}" / f"run_id={run_id}" / "jobs.jsonl"
 
 
+def build_skill_mentions_path(source: str, run_id: str) -> Path:
+    return (
+        Path("data/skill_mentions")
+        / f"source={source}"
+        / f"run_id={run_id}"
+        / "job_skill_mentions.jsonl"
+    )
+
+
 def ingest_source(
     source: str,
-    payload: dict,
-    normalized_records: list[dict],
+    payload: dict[str, Any],
+    normalized_records: list[dict[str, Any]],
+    skill_mentions: list[dict[str, Any]],
     run_id: str,
 ) -> None:
     bronze_path = build_bronze_path(
@@ -40,38 +52,62 @@ def ingest_source(
         output_path=normalized_path,
     )
 
+    skill_mentions_path = build_skill_mentions_path(
+        source=source,
+        run_id=run_id,
+    )
+
+    write_jsonl(
+        records=skill_mentions,
+        output_path=skill_mentions_path,
+    )
+
     print(f"{source} ingestion completed.")
     print(f"Raw records fetched: {payload['records_count']}")
     print(f"Normalized records written: {len(normalized_records)}")
+    print(f"Skill mentions written: {len(skill_mentions)}")
     print(f"Bronze file written to: {bronze_path}")
     print(f"Normalized file written to: {normalized_path}")
+    print(f"Skill mentions file written to: {skill_mentions_path}")
     print("-" * 80)
 
 
 def main() -> None:
     run_id = generate_run_id()
+    skills = load_skill_dictionary()
 
     print("Starting job market ingestion.")
     print(f"Run ID: {run_id}")
+    print(f"Skills loaded: {len(skills)}")
     print("-" * 80)
 
     remoteok_payload = fetch_remoteok_jobs()
     remoteok_normalized = normalize_remoteok_jobs(remoteok_payload["records"])
+    remoteok_skill_mentions = extract_skill_mentions_for_jobs(
+        jobs=remoteok_normalized,
+        skills=skills,
+    )
 
     ingest_source(
         source="remoteok",
         payload=remoteok_payload,
         normalized_records=remoteok_normalized,
+        skill_mentions=remoteok_skill_mentions,
         run_id=run_id,
     )
 
     arbeitnow_payload = fetch_arbeitnow_jobs()
     arbeitnow_normalized = normalize_arbeitnow_jobs(arbeitnow_payload["records"])
+    arbeitnow_skill_mentions = extract_skill_mentions_for_jobs(
+        jobs=arbeitnow_normalized,
+        skills=skills,
+    )
 
     ingest_source(
         source="arbeitnow",
         payload=arbeitnow_payload,
         normalized_records=arbeitnow_normalized,
+        skill_mentions=arbeitnow_skill_mentions,
         run_id=run_id,
     )
 
