@@ -1,0 +1,92 @@
+[2026-07-03T18:52:12.317+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-07-03T18:52:12.364+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: job_market_daily_pipeline.run_dbt_build manual__2026-07-03T18:51:59.100267+00:00 [queued]>
+[2026-07-03T18:52:12.382+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: job_market_daily_pipeline.run_dbt_build manual__2026-07-03T18:51:59.100267+00:00 [queued]>
+[2026-07-03T18:52:12.386+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 1
+[2026-07-03T18:52:12.410+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): run_dbt_build> on 2026-07-03 18:51:59.100267+00:00
+[2026-07-03T18:52:12.426+0000] {standard_task_runner.py:72} INFO - Started process 294 to run task
+[2026-07-03T18:52:12.433+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'job_market_daily_pipeline', 'run_dbt_build', 'manual__2026-07-03T18:51:59.100267+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/job_market_daily_dag.py', '--cfg-path', '/tmp/tmp3qrdzg2k']
+[2026-07-03T18:52:12.440+0000] {standard_task_runner.py:105} INFO - Job 4: Subtask run_dbt_build
+[2026-07-03T18:52:12.585+0000] {task_command.py:467} INFO - Running <TaskInstance: job_market_daily_pipeline.run_dbt_build manual__2026-07-03T18:51:59.100267+00:00 [running]> on host 0a0c23dddbf6
+[2026-07-03T18:52:12.824+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='job_market_daily_pipeline' AIRFLOW_CTX_TASK_ID='run_dbt_build' AIRFLOW_CTX_EXECUTION_DATE='2026-07-03T18:51:59.100267+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-03T18:51:59.100267+00:00'
+[2026-07-03T18:52:12.828+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-07-03T18:52:12.862+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-07-03T18:52:12.867+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/project/dbt && dbt build --profiles-dir .']
+[2026-07-03T18:52:12.899+0000] {subprocess.py:99} INFO - Output:
+[2026-07-03T18:52:18.846+0000] {subprocess.py:106} INFO - [0m18:52:18  Running with dbt=1.12.0-b3
+[2026-07-03T18:52:19.443+0000] {subprocess.py:106} INFO - [0m18:52:19  Registered adapter: postgres=1.10.2
+[2026-07-03T18:52:20.886+0000] {subprocess.py:106} INFO - [0m18:52:20  Found 4 models, 1 seed, 25 data tests, 475 macros
+[2026-07-03T18:52:20.895+0000] {subprocess.py:106} INFO - [0m18:52:20
+[2026-07-03T18:52:20.898+0000] {subprocess.py:106} INFO - [0m18:52:20  Concurrency: 4 threads (target='dev')
+[2026-07-03T18:52:20.901+0000] {subprocess.py:106} INFO - [0m18:52:20
+[2026-07-03T18:52:21.400+0000] {subprocess.py:106} INFO - [0m18:52:21  1 of 30 START sql view model dbt_staging.stg_ingestion_runs .................... [RUN]
+[2026-07-03T18:52:21.403+0000] {subprocess.py:106} INFO - [0m18:52:21  2 of 30 START sql view model dbt_staging.stg_job_skill_mentions ................ [RUN]
+[2026-07-03T18:52:21.406+0000] {subprocess.py:106} INFO - [0m18:52:21  3 of 30 START sql view model dbt_staging.stg_normalized_jobs ................... [RUN]
+[2026-07-03T18:52:21.409+0000] {subprocess.py:106} INFO - [0m18:52:21  4 of 30 START sql view model dbt_marts.top_skills .............................. [RUN]
+[2026-07-03T18:52:22.428+0000] {subprocess.py:106} INFO - [0m18:52:22  3 of 30 OK created sql view model dbt_staging.stg_normalized_jobs .............. [[32mCREATE VIEW[0m in 0.99s]
+[2026-07-03T18:52:22.434+0000] {subprocess.py:106} INFO - [0m18:52:22  4 of 30 OK created sql view model dbt_marts.top_skills ......................... [[32mCREATE VIEW[0m in 1.00s]
+[2026-07-03T18:52:22.437+0000] {subprocess.py:106} INFO - [0m18:52:22  1 of 30 OK created sql view model dbt_staging.stg_ingestion_runs ............... [[32mCREATE VIEW[0m in 1.01s]
+[2026-07-03T18:52:22.443+0000] {subprocess.py:106} INFO - [0m18:52:22  2 of 30 OK created sql view model dbt_staging.stg_job_skill_mentions ........... [[32mCREATE VIEW[0m in 1.02s]
+[2026-07-03T18:52:22.463+0000] {subprocess.py:106} INFO - [0m18:52:22  5 of 30 START seed file dbt_reference.skills_dictionary ........................ [RUN]
+[2026-07-03T18:52:22.468+0000] {subprocess.py:106} INFO - [0m18:52:22  6 of 30 START test accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow  [RUN]
+[2026-07-03T18:52:22.470+0000] {subprocess.py:106} INFO - [0m18:52:22  7 of 30 START test not_null_stg_normalized_jobs_job_id ......................... [RUN]
+[2026-07-03T18:52:22.475+0000] {subprocess.py:106} INFO - [0m18:52:22  8 of 30 START test not_null_stg_normalized_jobs_run_id ......................... [RUN]
+[2026-07-03T18:52:22.835+0000] {subprocess.py:106} INFO - [0m18:52:22  7 of 30 PASS not_null_stg_normalized_jobs_job_id ............................... [[32mPASS[0m in 0.35s]
+[2026-07-03T18:52:22.854+0000] {subprocess.py:106} INFO - [0m18:52:22  8 of 30 PASS not_null_stg_normalized_jobs_run_id ............................... [[32mPASS[0m in 0.37s]
+[2026-07-03T18:52:22.858+0000] {subprocess.py:106} INFO - [0m18:52:22  6 of 30 PASS accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow ... [[32mPASS[0m in 0.38s]
+[2026-07-03T18:52:22.886+0000] {subprocess.py:106} INFO - [0m18:52:22  9 of 30 START test not_null_stg_normalized_jobs_source ......................... [RUN]
+[2026-07-03T18:52:22.901+0000] {subprocess.py:106} INFO - [0m18:52:22  10 of 30 START test not_null_stg_normalized_jobs_title ......................... [RUN]
+[2026-07-03T18:52:22.904+0000] {subprocess.py:106} INFO - [0m18:52:22  11 of 30 START test not_null_top_skills_jobs_count ............................. [RUN]
+[2026-07-03T18:52:23.028+0000] {subprocess.py:106} INFO - [0m18:52:23  5 of 30 OK loaded seed file dbt_reference.skills_dictionary .................... [[32mINSERT 28[0m in 0.53s]
+[2026-07-03T18:52:23.058+0000] {subprocess.py:106} INFO - [0m18:52:23  12 of 30 START test not_null_top_skills_pct_of_jobs ............................ [RUN]
+[2026-07-03T18:52:23.119+0000] {subprocess.py:106} INFO - [0m18:52:23  9 of 30 PASS not_null_stg_normalized_jobs_source ............................... [[32mPASS[0m in 0.22s]
+[2026-07-03T18:52:23.154+0000] {subprocess.py:106} INFO - [0m18:52:23  11 of 30 PASS not_null_top_skills_jobs_count ................................... [[32mPASS[0m in 0.24s]
+[2026-07-03T18:52:23.160+0000] {subprocess.py:106} INFO - [0m18:52:23  13 of 30 START test not_null_top_skills_skill_name ............................. [RUN]
+[2026-07-03T18:52:23.164+0000] {subprocess.py:106} INFO - [0m18:52:23  10 of 30 PASS not_null_stg_normalized_jobs_title ............................... [[32mPASS[0m in 0.25s]
+[2026-07-03T18:52:23.186+0000] {subprocess.py:106} INFO - [0m18:52:23  14 of 30 START test not_null_top_skills_skill_rank ............................. [RUN]
+[2026-07-03T18:52:23.204+0000] {subprocess.py:106} INFO - [0m18:52:23  15 of 30 START test not_null_top_skills_snapshot_date .......................... [RUN]
+[2026-07-03T18:52:23.290+0000] {subprocess.py:106} INFO - [0m18:52:23  12 of 30 PASS not_null_top_skills_pct_of_jobs .................................. [[32mPASS[0m in 0.22s]
+[2026-07-03T18:52:23.321+0000] {subprocess.py:106} INFO - [0m18:52:23  16 of 30 START test not_null_top_skills_total_jobs ............................. [RUN]
+[2026-07-03T18:52:23.393+0000] {subprocess.py:106} INFO - [0m18:52:23  13 of 30 PASS not_null_top_skills_skill_name ................................... [[32mPASS[0m in 0.22s]
+[2026-07-03T18:52:23.427+0000] {subprocess.py:106} INFO - [0m18:52:23  14 of 30 PASS not_null_top_skills_skill_rank ................................... [[32mPASS[0m in 0.22s]
+[2026-07-03T18:52:23.430+0000] {subprocess.py:106} INFO - [0m18:52:23  17 of 30 START test accepted_values_stg_ingestion_runs_source__remoteok__arbeitnow  [RUN]
+[2026-07-03T18:52:23.448+0000] {subprocess.py:106} INFO - [0m18:52:23  15 of 30 PASS not_null_top_skills_snapshot_date ................................ [[32mPASS[0m in 0.23s]
+[2026-07-03T18:52:23.454+0000] {subprocess.py:106} INFO - [0m18:52:23  18 of 30 START test accepted_values_stg_ingestion_runs_status__success__failed . [RUN]
+[2026-07-03T18:52:23.490+0000] {subprocess.py:106} INFO - [0m18:52:23  19 of 30 START test not_null_stg_ingestion_runs_records_fetched ................ [RUN]
+[2026-07-03T18:52:23.578+0000] {subprocess.py:106} INFO - [0m18:52:23  16 of 30 PASS not_null_top_skills_total_jobs ................................... [[32mPASS[0m in 0.25s]
+[2026-07-03T18:52:23.608+0000] {subprocess.py:106} INFO - [0m18:52:23  20 of 30 START test not_null_stg_ingestion_runs_records_normalized ............. [RUN]
+[2026-07-03T18:52:23.665+0000] {subprocess.py:106} INFO - [0m18:52:23  17 of 30 PASS accepted_values_stg_ingestion_runs_source__remoteok__arbeitnow ... [[32mPASS[0m in 0.22s]
+[2026-07-03T18:52:23.676+0000] {subprocess.py:106} INFO - [0m18:52:23  18 of 30 PASS accepted_values_stg_ingestion_runs_status__success__failed ....... [[32mPASS[0m in 0.20s]
+[2026-07-03T18:52:23.692+0000] {subprocess.py:106} INFO - [0m18:52:23  19 of 30 PASS not_null_stg_ingestion_runs_records_fetched ...................... [[32mPASS[0m in 0.18s]
+[2026-07-03T18:52:23.713+0000] {subprocess.py:106} INFO - [0m18:52:23  21 of 30 START test not_null_stg_ingestion_runs_run_id ......................... [RUN]
+[2026-07-03T18:52:23.719+0000] {subprocess.py:106} INFO - [0m18:52:23  22 of 30 START test not_null_stg_ingestion_runs_skill_mentions_count ........... [RUN]
+[2026-07-03T18:52:23.728+0000] {subprocess.py:106} INFO - [0m18:52:23  23 of 30 START test not_null_stg_ingestion_runs_source ......................... [RUN]
+[2026-07-03T18:52:23.889+0000] {subprocess.py:106} INFO - [0m18:52:23  20 of 30 PASS not_null_stg_ingestion_runs_records_normalized ................... [[32mPASS[0m in 0.27s]
+[2026-07-03T18:52:23.925+0000] {subprocess.py:106} INFO - [0m18:52:23  24 of 30 START test not_null_stg_ingestion_runs_started_at ..................... [RUN]
+[2026-07-03T18:52:23.986+0000] {subprocess.py:106} INFO - [0m18:52:23  21 of 30 PASS not_null_stg_ingestion_runs_run_id ............................... [[32mPASS[0m in 0.26s]
+[2026-07-03T18:52:23.997+0000] {subprocess.py:106} INFO - [0m18:52:23  22 of 30 PASS not_null_stg_ingestion_runs_skill_mentions_count ................. [[32mPASS[0m in 0.27s]
+[2026-07-03T18:52:24.032+0000] {subprocess.py:106} INFO - [0m18:52:24  23 of 30 PASS not_null_stg_ingestion_runs_source ............................... [[32mPASS[0m in 0.29s]
+[2026-07-03T18:52:24.037+0000] {subprocess.py:106} INFO - [0m18:52:24  25 of 30 START test not_null_stg_ingestion_runs_status ......................... [RUN]
+[2026-07-03T18:52:24.041+0000] {subprocess.py:106} INFO - [0m18:52:24  26 of 30 START test not_null_stg_job_skill_mentions_job_id ..................... [RUN]
+[2026-07-03T18:52:24.075+0000] {subprocess.py:106} INFO - [0m18:52:24  27 of 30 START test not_null_stg_job_skill_mentions_run_id ..................... [RUN]
+[2026-07-03T18:52:24.197+0000] {subprocess.py:106} INFO - [0m18:52:24  24 of 30 PASS not_null_stg_ingestion_runs_started_at ........................... [[32mPASS[0m in 0.26s]
+[2026-07-03T18:52:24.236+0000] {subprocess.py:106} INFO - [0m18:52:24  28 of 30 START test not_null_stg_job_skill_mentions_skill_category ............. [RUN]
+[2026-07-03T18:52:24.345+0000] {subprocess.py:106} INFO - [0m18:52:24  26 of 30 PASS not_null_stg_job_skill_mentions_job_id ........................... [[32mPASS[0m in 0.29s]
+[2026-07-03T18:52:24.357+0000] {subprocess.py:106} INFO - [0m18:52:24  25 of 30 PASS not_null_stg_ingestion_runs_status ............................... [[32mPASS[0m in 0.31s]
+[2026-07-03T18:52:24.405+0000] {subprocess.py:106} INFO - [0m18:52:24  29 of 30 START test not_null_stg_job_skill_mentions_skill_name ................. [RUN]
+[2026-07-03T18:52:24.410+0000] {subprocess.py:106} INFO - [0m18:52:24  27 of 30 PASS not_null_stg_job_skill_mentions_run_id ........................... [[32mPASS[0m in 0.30s]
+[2026-07-03T18:52:24.414+0000] {subprocess.py:106} INFO - [0m18:52:24  30 of 30 START test not_null_stg_job_skill_mentions_snapshot_date .............. [RUN]
+[2026-07-03T18:52:24.520+0000] {subprocess.py:106} INFO - [0m18:52:24  28 of 30 PASS not_null_stg_job_skill_mentions_skill_category ................... [[32mPASS[0m in 0.27s]
+[2026-07-03T18:52:24.656+0000] {subprocess.py:106} INFO - [0m18:52:24  30 of 30 PASS not_null_stg_job_skill_mentions_snapshot_date .................... [[32mPASS[0m in 0.22s]
+[2026-07-03T18:52:24.678+0000] {subprocess.py:106} INFO - [0m18:52:24  29 of 30 PASS not_null_stg_job_skill_mentions_skill_name ....................... [[32mPASS[0m in 0.25s]
+[2026-07-03T18:52:24.771+0000] {subprocess.py:106} INFO - [0m18:52:24
+[2026-07-03T18:52:24.774+0000] {subprocess.py:106} INFO - [0m18:52:24  Finished running 1 seed, 25 data tests, 4 view models in 0 hours 0 minutes and 3.87 seconds (3.87s).
+[2026-07-03T18:52:25.070+0000] {subprocess.py:106} INFO - [0m18:52:25
+[2026-07-03T18:52:25.073+0000] {subprocess.py:106} INFO - [0m18:52:25  [32mCompleted successfully[0m
+[2026-07-03T18:52:25.078+0000] {subprocess.py:106} INFO - [0m18:52:25
+[2026-07-03T18:52:25.082+0000] {subprocess.py:106} INFO - [0m18:52:25  Done. PASS=30 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=30
+[2026-07-03T18:52:26.663+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-03T18:52:26.772+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-07-03T18:52:26.777+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=job_market_daily_pipeline, task_id=run_dbt_build, run_id=manual__2026-07-03T18:51:59.100267+00:00, execution_date=20260703T185159, start_date=20260703T185212, end_date=20260703T185226
+[2026-07-03T18:52:26.870+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-07-03T18:52:26.907+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-07-03T18:52:26.912+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

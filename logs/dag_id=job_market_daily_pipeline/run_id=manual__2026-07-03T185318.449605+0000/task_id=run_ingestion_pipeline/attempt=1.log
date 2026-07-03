@@ -1,0 +1,67 @@
+[2026-07-03T18:53:22.031+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-07-03T18:53:22.074+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: job_market_daily_pipeline.run_ingestion_pipeline manual__2026-07-03T18:53:18.449605+00:00 [queued]>
+[2026-07-03T18:53:22.094+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: job_market_daily_pipeline.run_ingestion_pipeline manual__2026-07-03T18:53:18.449605+00:00 [queued]>
+[2026-07-03T18:53:22.097+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 1
+[2026-07-03T18:53:22.120+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): run_ingestion_pipeline> on 2026-07-03 18:53:18.449605+00:00
+[2026-07-03T18:53:22.135+0000] {standard_task_runner.py:72} INFO - Started process 354 to run task
+[2026-07-03T18:53:22.141+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'job_market_daily_pipeline', 'run_ingestion_pipeline', 'manual__2026-07-03T18:53:18.449605+00:00', '--job-id', '9', '--raw', '--subdir', 'DAGS_FOLDER/job_market_daily_dag.py', '--cfg-path', '/tmp/tmp7msizun6']
+[2026-07-03T18:53:22.147+0000] {standard_task_runner.py:105} INFO - Job 9: Subtask run_ingestion_pipeline
+[2026-07-03T18:53:22.273+0000] {task_command.py:467} INFO - Running <TaskInstance: job_market_daily_pipeline.run_ingestion_pipeline manual__2026-07-03T18:53:18.449605+00:00 [running]> on host 0a0c23dddbf6
+[2026-07-03T18:53:22.466+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='job_market_daily_pipeline' AIRFLOW_CTX_TASK_ID='run_ingestion_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2026-07-03T18:53:18.449605+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-03T18:53:18.449605+00:00'
+[2026-07-03T18:53:22.470+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-07-03T18:53:22.504+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-07-03T18:53:22.508+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/project && python -m ingestion.main']
+[2026-07-03T18:53:22.539+0000] {subprocess.py:99} INFO - Output:
+[2026-07-03T18:53:29.835+0000] {subprocess.py:106} INFO - Starting job market ingestion.
+[2026-07-03T18:53:29.838+0000] {subprocess.py:106} INFO - Run ID: 20260703T185324Z_937c1dce
+[2026-07-03T18:53:29.840+0000] {subprocess.py:106} INFO - Skills loaded: 28
+[2026-07-03T18:53:29.843+0000] {subprocess.py:106} INFO - --------------------------------------------------------------------------------
+[2026-07-03T18:53:29.845+0000] {subprocess.py:106} INFO - remoteok ingestion completed.
+[2026-07-03T18:53:29.848+0000] {subprocess.py:106} INFO - Raw records fetched: 100
+[2026-07-03T18:53:29.850+0000] {subprocess.py:106} INFO - Normalized records written: 100
+[2026-07-03T18:53:29.853+0000] {subprocess.py:106} INFO - Skill mentions written: 12
+[2026-07-03T18:53:29.856+0000] {subprocess.py:106} INFO - Bronze file written to: data/bronze/source=remoteok/ingest_date=2026-07-03/run_id=20260703T185324Z_937c1dce/jobs.json
+[2026-07-03T18:53:29.859+0000] {subprocess.py:106} INFO - Normalized file written to: data/normalized/source=remoteok/run_id=20260703T185324Z_937c1dce/jobs.jsonl
+[2026-07-03T18:53:29.862+0000] {subprocess.py:106} INFO - Skill mentions file written to: data/skill_mentions/source=remoteok/run_id=20260703T185324Z_937c1dce/job_skill_mentions.jsonl
+[2026-07-03T18:53:29.864+0000] {subprocess.py:106} INFO - --------------------------------------------------------------------------------
+[2026-07-03T18:53:29.867+0000] {subprocess.py:106} INFO - arbeitnow ingestion completed.
+[2026-07-03T18:53:29.870+0000] {subprocess.py:106} INFO - Raw records fetched: 300
+[2026-07-03T18:53:29.872+0000] {subprocess.py:106} INFO - Normalized records written: 300
+[2026-07-03T18:53:29.874+0000] {subprocess.py:106} INFO - Skill mentions written: 140
+[2026-07-03T18:53:29.877+0000] {subprocess.py:106} INFO - Bronze file written to: data/bronze/source=arbeitnow/ingest_date=2026-07-03/run_id=20260703T185324Z_937c1dce/jobs.json
+[2026-07-03T18:53:29.879+0000] {subprocess.py:106} INFO - Normalized file written to: data/normalized/source=arbeitnow/run_id=20260703T185324Z_937c1dce/jobs.jsonl
+[2026-07-03T18:53:29.882+0000] {subprocess.py:106} INFO - Skill mentions file written to: data/skill_mentions/source=arbeitnow/run_id=20260703T185324Z_937c1dce/job_skill_mentions.jsonl
+[2026-07-03T18:53:29.885+0000] {subprocess.py:106} INFO - --------------------------------------------------------------------------------
+[2026-07-03T18:53:29.887+0000] {subprocess.py:106} INFO - gold_daily_job_volume written.
+[2026-07-03T18:53:29.889+0000] {subprocess.py:106} INFO - JSONL records written: 2
+[2026-07-03T18:53:29.893+0000] {subprocess.py:106} INFO - JSONL output path: data/gold/run_id=20260703T185324Z_937c1dce/gold_daily_job_volume.jsonl
+[2026-07-03T18:53:29.895+0000] {subprocess.py:106} INFO - CSV output path: reports/generated/run_id=20260703T185324Z_937c1dce/gold_daily_job_volume.csv
+[2026-07-03T18:53:29.897+0000] {subprocess.py:106} INFO - --------------------------------------------------------------------------------
+[2026-07-03T18:53:29.900+0000] {subprocess.py:106} INFO - gold_daily_skill_demand written.
+[2026-07-03T18:53:29.903+0000] {subprocess.py:106} INFO - JSONL records written: 20
+[2026-07-03T18:53:29.906+0000] {subprocess.py:106} INFO - JSONL output path: data/gold/run_id=20260703T185324Z_937c1dce/gold_daily_skill_demand.jsonl
+[2026-07-03T18:53:29.909+0000] {subprocess.py:106} INFO - CSV output path: reports/generated/run_id=20260703T185324Z_937c1dce/gold_daily_skill_demand.csv
+[2026-07-03T18:53:29.911+0000] {subprocess.py:106} INFO - --------------------------------------------------------------------------------
+[2026-07-03T18:53:29.913+0000] {subprocess.py:106} INFO - gold_daily_skill_demand_by_source written.
+[2026-07-03T18:53:29.916+0000] {subprocess.py:106} INFO - JSONL records written: 25
+[2026-07-03T18:53:29.918+0000] {subprocess.py:106} INFO - JSONL output path: data/gold/run_id=20260703T185324Z_937c1dce/gold_daily_skill_demand_by_source.jsonl
+[2026-07-03T18:53:29.920+0000] {subprocess.py:106} INFO - CSV output path: reports/generated/run_id=20260703T185324Z_937c1dce/gold_daily_skill_demand_by_source.csv
+[2026-07-03T18:53:29.923+0000] {subprocess.py:106} INFO - --------------------------------------------------------------------------------
+[2026-07-03T18:53:29.926+0000] {subprocess.py:106} INFO - Markdown report written.
+[2026-07-03T18:53:29.928+0000] {subprocess.py:106} INFO - Report path: reports/generated/run_id=20260703T185324Z_937c1dce/latest_skill_report.md
+[2026-07-03T18:53:29.931+0000] {subprocess.py:106} INFO - --------------------------------------------------------------------------------
+[2026-07-03T18:53:29.933+0000] {subprocess.py:106} INFO - Postgres load completed.
+[2026-07-03T18:53:29.935+0000] {subprocess.py:106} INFO - ingestion_runs: 2 rows loaded
+[2026-07-03T18:53:29.937+0000] {subprocess.py:106} INFO - normalized_jobs: 400 rows loaded
+[2026-07-03T18:53:29.940+0000] {subprocess.py:106} INFO - job_skill_mentions: 152 rows loaded
+[2026-07-03T18:53:29.942+0000] {subprocess.py:106} INFO - gold_daily_job_volume: 2 rows loaded
+[2026-07-03T18:53:29.945+0000] {subprocess.py:106} INFO - gold_daily_skill_demand: 20 rows loaded
+[2026-07-03T18:53:29.947+0000] {subprocess.py:106} INFO - gold_daily_skill_demand_by_source: 25 rows loaded
+[2026-07-03T18:53:29.950+0000] {subprocess.py:106} INFO - --------------------------------------------------------------------------------
+[2026-07-03T18:53:29.952+0000] {subprocess.py:106} INFO - Job market ingestion completed.
+[2026-07-03T18:53:30.002+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-07-03T18:53:30.068+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-07-03T18:53:30.071+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=job_market_daily_pipeline, task_id=run_ingestion_pipeline, run_id=manual__2026-07-03T18:53:18.449605+00:00, execution_date=20260703T185318, start_date=20260703T185322, end_date=20260703T185330
+[2026-07-03T18:53:30.154+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-07-03T18:53:30.216+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-07-03T18:53:30.223+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
