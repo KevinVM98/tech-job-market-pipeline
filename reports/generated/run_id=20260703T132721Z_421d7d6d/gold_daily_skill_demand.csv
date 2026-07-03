@@ -1,0 +1,20 @@
+snapshot_date,skill_name,skill_category,jobs_count,total_jobs,pct_of_jobs,sources_count
+2026-07-03,REST API,API,26,385,0.0675,2
+2026-07-03,Python,Language,19,385,0.0494,2
+2026-07-03,Docker,DevOps,17,385,0.0442,1
+2026-07-03,SQL,Language,15,385,0.039,2
+2026-07-03,Kubernetes,DevOps,12,385,0.0312,1
+2026-07-03,AWS,Cloud,11,385,0.0286,1
+2026-07-03,Azure,Cloud,10,385,0.026,1
+2026-07-03,Git,Version Control,9,385,0.0234,1
+2026-07-03,MySQL,Database,8,385,0.0208,1
+2026-07-03,GCP,Cloud,7,385,0.0182,2
+2026-07-03,PostgreSQL,Database,6,385,0.0156,1
+2026-07-03,Terraform,IaC,6,385,0.0156,1
+2026-07-03,GitHub Actions,CI/CD,5,385,0.013,1
+2026-07-03,Power BI,BI,4,385,0.0104,2
+2026-07-03,Kafka,Streaming,1,385,0.0026,1
+2026-07-03,Lambda,Cloud Compute,1,385,0.0026,1
+2026-07-03,S3,Cloud Storage,1,385,0.0026,1
+2026-07-03,Snowflake,Warehouse,1,385,0.0026,1
+2026-07-03,Spark,Big Data,1,385,0.0026,1

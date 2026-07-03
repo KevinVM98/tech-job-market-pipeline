@@ -12,6 +12,7 @@ from ingestion.loaders.jsonl import write_jsonl
 from ingestion.loaders.local_json import build_bronze_path, generate_run_id, write_json
 from ingestion.loaders.postgres import get_connection, load_pipeline_outputs
 from ingestion.normalization.arbeitnow import normalize_arbeitnow_jobs
+from ingestion.normalization.common import utc_now_iso
 from ingestion.normalization.remoteok import normalize_remoteok_jobs
 from ingestion.reporting.skill_report import build_markdown_report, write_markdown_report
 
@@ -39,6 +40,30 @@ def build_report_path(run_id: str) -> Path:
 
 def build_report_csv_path(table_name: str, run_id: str) -> Path:
     return Path("reports/generated") / f"run_id={run_id}" / f"{table_name}.csv"
+
+
+def build_ingestion_run_record(
+    run_id: str,
+    source: str,
+    started_at: str,
+    finished_at: str,
+    records_fetched: int,
+    records_normalized: int,
+    skill_mentions_count: int,
+    status: str = "success",
+    error_message: str | None = None,
+) -> dict[str, Any]:
+    return {
+        "run_id": run_id,
+        "source": source,
+        "status": status,
+        "started_at": started_at,
+        "finished_at": finished_at,
+        "records_fetched": records_fetched,
+        "records_normalized": records_normalized,
+        "skill_mentions_count": skill_mentions_count,
+        "error_message": error_message,
+    }
 
 
 def ingest_source(
@@ -132,6 +157,7 @@ def load_outputs_to_postgres(
     normalized_jobs: list[dict[str, Any]],
     skill_mentions: list[dict[str, Any]],
     gold_outputs: dict[str, list[dict[str, Any]]],
+    ingestion_runs: list[dict[str, Any]],
     run_id: str,
 ) -> None:
     with get_connection() as connection:
@@ -140,6 +166,7 @@ def load_outputs_to_postgres(
             normalized_jobs=normalized_jobs,
             skill_mentions=skill_mentions,
             gold_outputs=gold_outputs,
+            ingestion_runs=ingestion_runs,
             run_id=run_id,
         )
 
@@ -155,18 +182,21 @@ def main() -> None:
 
     all_normalized_jobs: list[dict[str, Any]] = []
     all_skill_mentions: list[dict[str, Any]] = []
+    ingestion_run_records: list[dict[str, Any]] = []
 
     print("Starting job market ingestion.")
     print(f"Run ID: {run_id}")
     print(f"Skills loaded: {len(skills)}")
     print("-" * 80)
 
+    remoteok_started_at = utc_now_iso()
     remoteok_payload = fetch_remoteok_jobs()
     remoteok_normalized = normalize_remoteok_jobs(remoteok_payload["records"])
     remoteok_skill_mentions = extract_skill_mentions_for_jobs(
         jobs=remoteok_normalized,
         skills=skills,
     )
+    remoteok_finished_at = utc_now_iso()
 
     ingest_source(
         source="remoteok",
@@ -176,15 +206,29 @@ def main() -> None:
         run_id=run_id,
     )
 
+    ingestion_run_records.append(
+        build_ingestion_run_record(
+            run_id=run_id,
+            source="remoteok",
+            started_at=remoteok_started_at,
+            finished_at=remoteok_finished_at,
+            records_fetched=remoteok_payload["records_count"],
+            records_normalized=len(remoteok_normalized),
+            skill_mentions_count=len(remoteok_skill_mentions),
+        )
+    )
+
     all_normalized_jobs.extend(remoteok_normalized)
     all_skill_mentions.extend(remoteok_skill_mentions)
 
+    arbeitnow_started_at = utc_now_iso()
     arbeitnow_payload = fetch_arbeitnow_jobs()
     arbeitnow_normalized = normalize_arbeitnow_jobs(arbeitnow_payload["records"])
     arbeitnow_skill_mentions = extract_skill_mentions_for_jobs(
         jobs=arbeitnow_normalized,
         skills=skills,
     )
+    arbeitnow_finished_at = utc_now_iso()
 
     ingest_source(
         source="arbeitnow",
@@ -192,6 +236,18 @@ def main() -> None:
         normalized_records=arbeitnow_normalized,
         skill_mentions=arbeitnow_skill_mentions,
         run_id=run_id,
+    )
+
+    ingestion_run_records.append(
+        build_ingestion_run_record(
+            run_id=run_id,
+            source="arbeitnow",
+            started_at=arbeitnow_started_at,
+            finished_at=arbeitnow_finished_at,
+            records_fetched=arbeitnow_payload["records_count"],
+            records_normalized=len(arbeitnow_normalized),
+            skill_mentions_count=len(arbeitnow_skill_mentions),
+        )
     )
 
     all_normalized_jobs.extend(arbeitnow_normalized)
@@ -223,6 +279,7 @@ def main() -> None:
         normalized_jobs=all_normalized_jobs,
         skill_mentions=all_skill_mentions,
         gold_outputs=gold_outputs,
+        ingestion_runs=ingestion_run_records,
         run_id=run_id,
     )
 

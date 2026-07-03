@@ -37,3 +37,32 @@ models:
       - name: run_id
         tests:
           - not_null
+
+  - name: stg_ingestion_runs
+    description: "Pipeline execution metadata by source and run."
+    columns:
+      - name: run_id
+        tests:
+          - not_null
+      - name: source
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["remoteok", "arbeitnow"]
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["success", "failed"]
+      - name: started_at
+        tests:
+          - not_null
+      - name: records_fetched
+        tests:
+          - not_null
+      - name: records_normalized
+        tests:
+          - not_null
+      - name: skill_mentions_count
+        tests:
+          - not_null

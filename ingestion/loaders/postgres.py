@@ -32,6 +32,21 @@ def init_schema(connection: Connection) -> None:
         CREATE SCHEMA IF NOT EXISTS job_market;
         """,
         """
+        CREATE TABLE IF NOT EXISTS job_market.ingestion_runs (
+            run_id TEXT NOT NULL,
+            source TEXT NOT NULL,
+            status TEXT NOT NULL,
+            started_at TIMESTAMPTZ NOT NULL,
+            finished_at TIMESTAMPTZ,
+            records_fetched INTEGER NOT NULL DEFAULT 0,
+            records_normalized INTEGER NOT NULL DEFAULT 0,
+            skill_mentions_count INTEGER NOT NULL DEFAULT 0,
+            error_message TEXT,
+            loaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            PRIMARY KEY (run_id, source)
+        );
+        """,
+        """
         CREATE TABLE IF NOT EXISTS job_market.normalized_jobs (
             job_id TEXT NOT NULL,
             source TEXT NOT NULL,
@@ -120,6 +135,59 @@ def check_connection(connection: Connection) -> str:
         return "Postgres connection worked, but no version was returned."
 
     return str(result[0])
+
+
+def load_ingestion_runs(
+    connection: Connection,
+    records: list[dict[str, Any]],
+) -> int:
+    """Load ingestion run metadata into Postgres."""
+
+    if not records:
+        return 0
+
+    rows = [
+        (
+            record.get("run_id"),
+            record.get("source"),
+            record.get("status"),
+            record.get("started_at"),
+            record.get("finished_at"),
+            record.get("records_fetched", 0),
+            record.get("records_normalized", 0),
+            record.get("skill_mentions_count", 0),
+            record.get("error_message"),
+        )
+        for record in records
+    ]
+
+    statement = """
+        INSERT INTO job_market.ingestion_runs (
+            run_id,
+            source,
+            status,
+            started_at,
+            finished_at,
+            records_fetched,
+            records_normalized,
+            skill_mentions_count,
+            error_message
+        )
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+        ON CONFLICT (run_id, source)
+        DO UPDATE SET
+            status = EXCLUDED.status,
+            finished_at = EXCLUDED.finished_at,
+            records_fetched = EXCLUDED.records_fetched,
+            records_normalized = EXCLUDED.records_normalized,
+            skill_mentions_count = EXCLUDED.skill_mentions_count,
+            error_message = EXCLUDED.error_message;
+    """
+
+    with connection.cursor() as cursor:
+        cursor.executemany(statement, rows)
+
+    return len(rows)
 
 
 def load_normalized_jobs(
@@ -384,6 +452,7 @@ def load_pipeline_outputs(
     normalized_jobs: list[dict[str, Any]],
     skill_mentions: list[dict[str, Any]],
     gold_outputs: dict[str, list[dict[str, Any]]],
+    ingestion_runs: list[dict[str, Any]],
     run_id: str,
 ) -> dict[str, int]:
     """Load all pipeline outputs into Postgres."""
@@ -391,6 +460,10 @@ def load_pipeline_outputs(
     init_schema(connection)
 
     return {
+        "ingestion_runs": load_ingestion_runs(
+            connection=connection,
+            records=ingestion_runs,
+        ),
         "normalized_jobs": load_normalized_jobs(
             connection=connection,
             records=normalized_jobs,
