@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: top_skills
+    description: "Top 20 demanded skills per snapshot date and pipeline run."
+    columns:
+      - name: snapshot_date
+        tests:
+          - not_null
+      - name: skill_name
+        tests:
+          - not_null
+      - name: jobs_count
+        tests:
+          - not_null
+      - name: total_jobs
+        tests:
+          - not_null
+      - name: pct_of_jobs
+        tests:
+          - not_null
+      - name: skill_rank
+        tests:
+          - not_null

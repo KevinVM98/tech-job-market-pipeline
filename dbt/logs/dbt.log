@@ -1,0 +1,2700 @@
+[0m19:55:51.402682 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026A70540AD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026A6DD98CD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026A72D1B890>]}
+
+
+============================== 19:55:51.411846 | ebb3f03b-fffe-43ef-a56a-a9b092ba1bfc ==============================
+[0m19:55:51.411846 [info ] [MainThread]: Running with dbt=1.12.0-b3
+[0m19:55:51.412999 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'static_parser': 'True', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt debug --profiles-dir .', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m19:55:51.450864 [info ] [MainThread]: dbt version: 1.12.0-b3
+[0m19:55:51.451871 [info ] [MainThread]: python version: 3.14.4
+[0m19:55:51.452596 [info ] [MainThread]: python path: C:\Users\Kevin\tech-job-market-pipeline\.venv\Scripts\python.exe
+[0m19:55:51.453282 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m19:55:51.572875 [info ] [MainThread]: Using profiles dir at .
+[0m19:55:51.573757 [info ] [MainThread]: Using profiles.yml file at .\profiles.yml
+[0m19:55:51.574416 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\Kevin\tech-job-market-pipeline\dbt\dbt_project.yml
+[0m19:55:51.576356 [info ] [MainThread]: adapter type: postgres
+[0m19:55:51.577111 [info ] [MainThread]: adapter version: 1.10.2
+[0m19:55:51.578494 [info ] [MainThread]: Configuration:
+[0m19:55:51.579223 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m19:55:51.580151 [info ] [MainThread]:   dbt_project.yml file [[31mERROR invalid[0m]
+[0m19:55:51.580983 [info ] [MainThread]: Required dependencies:
+[0m19:55:51.581697 [debug] [MainThread]: Executing "git --help"
+[0m19:55:51.669433 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   history    EXPERIMENTAL: Rewrite history\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Set `HEAD` or the index to a known state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m19:55:51.670277 [debug] [MainThread]: STDERR: "b''"
+[0m19:55:51.670998 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m19:55:51.671889 [info ] [MainThread]: Connection:
+[0m19:55:51.672585 [info ] [MainThread]:   host: localhost
+[0m19:55:51.673277 [info ] [MainThread]:   port: 5433
+[0m19:55:51.673939 [info ] [MainThread]:   user: job_market_user
+[0m19:55:51.674554 [info ] [MainThread]:   database: job_market
+[0m19:55:51.675239 [info ] [MainThread]:   schema: dbt
+[0m19:55:51.675987 [info ] [MainThread]:   connect_timeout: 10
+[0m19:55:51.676637 [info ] [MainThread]:   role: None
+[0m19:55:51.677280 [info ] [MainThread]:   search_path: None
+[0m19:55:51.678016 [info ] [MainThread]:   keepalives_idle: 0
+[0m19:55:51.678652 [info ] [MainThread]:   sslmode: None
+[0m19:55:51.679386 [info ] [MainThread]:   sslcert: None
+[0m19:55:51.680056 [info ] [MainThread]:   sslkey: None
+[0m19:55:51.680693 [info ] [MainThread]:   sslrootcert: None
+[0m19:55:51.681334 [info ] [MainThread]:   application_name: dbt
+[0m19:55:51.681991 [info ] [MainThread]:   retries: 1
+[0m19:55:51.683028 [info ] [MainThread]: Registered adapter: postgres=1.10.2
+[0m19:55:52.248906 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m19:55:57.615252 [debug] [MainThread]: Using postgres connection "debug"
+[0m19:55:57.615901 [debug] [MainThread]: On debug: select 1 as id
+[0m19:55:57.616392 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m19:55:57.670148 [debug] [MainThread]: SQL status: SELECT 1 in 0.054 seconds
+[0m19:55:57.672129 [debug] [MainThread]: On debug: Close
+[0m19:55:57.672779 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m19:55:57.673696 [info ] [MainThread]: [31m1 check failed:[0m
+[0m19:55:57.674384 [info ] [MainThread]: Project loading failed for the following reason:
+Runtime Error
+  dbt_project.yml does not parse to a dictionary
+
+
+[0m19:55:57.676161 [debug] [MainThread]: Command `dbt debug` failed at 19:55:57.675904 after 6.65 seconds
+[0m19:55:57.676748 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m19:55:57.677349 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026A72DC3950>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026A72FC1EB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026A72DB5D00>]}
+[0m19:55:57.678132 [debug] [MainThread]: Flushing usage events
+[0m19:55:59.039450 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m19:59:20.695730 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B80BA6CAD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B8092B4E10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B80E24B890>]}
+
+
+============================== 19:59:20.704112 | 4544b730-14a8-476b-9ecd-6b70997a4f1c ==============================
+[0m19:59:20.704112 [info ] [MainThread]: Running with dbt=1.12.0-b3
+[0m19:59:20.705250 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt debug --profiles-dir .', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\Kevin\\tech-job-market-pipeline\\dbt\\logs'}
+[0m19:59:20.747134 [info ] [MainThread]: dbt version: 1.12.0-b3
+[0m19:59:20.748083 [info ] [MainThread]: python version: 3.14.4
+[0m19:59:20.748768 [info ] [MainThread]: python path: C:\Users\Kevin\tech-job-market-pipeline\.venv\Scripts\python.exe
+[0m19:59:20.749507 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m19:59:21.046460 [info ] [MainThread]: Using profiles dir at .
+[0m19:59:21.047338 [info ] [MainThread]: Using profiles.yml file at .\profiles.yml
+[0m19:59:21.048003 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\Kevin\tech-job-market-pipeline\dbt\dbt_project.yml
+[0m19:59:21.049946 [info ] [MainThread]: adapter type: postgres
+[0m19:59:21.050649 [info ] [MainThread]: adapter version: 1.10.2
+[0m19:59:21.256983 [info ] [MainThread]: Configuration:
+[0m19:59:21.257965 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m19:59:21.258755 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m19:59:21.259413 [info ] [MainThread]: Required dependencies:
+[0m19:59:21.260245 [debug] [MainThread]: Executing "git --help"
+[0m19:59:21.341482 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   history    EXPERIMENTAL: Rewrite history\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Set `HEAD` or the index to a known state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m19:59:21.342359 [debug] [MainThread]: STDERR: "b''"
+[0m19:59:21.343078 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m19:59:21.343739 [info ] [MainThread]: Connection:
+[0m19:59:21.344366 [info ] [MainThread]:   host: localhost
+[0m19:59:21.345015 [info ] [MainThread]:   port: 5433
+[0m19:59:21.345682 [info ] [MainThread]:   user: job_market_user
+[0m19:59:21.346351 [info ] [MainThread]:   database: job_market
+[0m19:59:21.347148 [info ] [MainThread]:   schema: dbt
+[0m19:59:21.347777 [info ] [MainThread]:   connect_timeout: 10
+[0m19:59:21.348391 [info ] [MainThread]:   role: None
+[0m19:59:21.349219 [info ] [MainThread]:   search_path: None
+[0m19:59:21.350083 [info ] [MainThread]:   keepalives_idle: 0
+[0m19:59:21.350819 [info ] [MainThread]:   sslmode: None
+[0m19:59:21.351472 [info ] [MainThread]:   sslcert: None
+[0m19:59:21.352085 [info ] [MainThread]:   sslkey: None
+[0m19:59:21.352702 [info ] [MainThread]:   sslrootcert: None
+[0m19:59:21.353274 [info ] [MainThread]:   application_name: dbt
+[0m19:59:21.353838 [info ] [MainThread]:   retries: 1
+[0m19:59:21.354821 [info ] [MainThread]: Registered adapter: postgres=1.10.2
+[0m19:59:22.110992 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m19:59:26.985582 [debug] [MainThread]: Using postgres connection "debug"
+[0m19:59:26.986252 [debug] [MainThread]: On debug: select 1 as id
+[0m19:59:26.986734 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m19:59:27.026791 [debug] [MainThread]: SQL status: SELECT 1 in 0.040 seconds
+[0m19:59:27.028438 [debug] [MainThread]: On debug: Close
+[0m19:59:27.029090 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m19:59:27.030025 [info ] [MainThread]: [32mAll checks passed![0m
+[0m19:59:27.031813 [debug] [MainThread]: Command `dbt debug` succeeded at 19:59:27.031589 after 6.64 seconds
+[0m19:59:27.032399 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m19:59:27.032982 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B80E2F3A80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B80E5BFE30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B80C550E20>]}
+[0m19:59:27.033709 [debug] [MainThread]: Flushing usage events
+[0m19:59:28.191414 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:11:21.548579 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC7E9A0AD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC7C258E10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC012079D0>]}
+
+
+============================== 20:11:21.556232 | 25dc75fe-c17d-4aa4-961f-e274956b0389 ==============================
+[0m20:11:21.556232 [info ] [MainThread]: Running with dbt=1.12.0-b3
+[0m20:11:21.557416 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt build --profiles-dir .', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\Kevin\\tech-job-market-pipeline\\dbt\\logs'}
+[0m20:11:21.958623 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '25dc75fe-c17d-4aa4-961f-e274956b0389', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC01152D70>]}
+[0m20:11:22.085144 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '25dc75fe-c17d-4aa4-961f-e274956b0389', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC01495E10>]}
+[0m20:11:22.088013 [info ] [MainThread]: Registered adapter: postgres=1.10.2
+[0m20:11:22.710345 [debug] [MainThread]: checksum: 1cfe832fac09856184aba3f5b7b599c5ae68451e1384be4a2a8271244efa7f2e, vars: {}, profile: tech_job_market, target: dev, version: 1.12.0b3
+[0m20:11:22.712238 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m20:11:22.713267 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '25dc75fe-c17d-4aa4-961f-e274956b0389', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC011ACC50>]}
+[0m20:11:27.211279 [warn ] [MainThread]: [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `accepted_values` defined on
+'stg_normalized_jobs' in package 'tech_job_market' (models\staging\schema.yml).
+Arguments to generic tests should be nested under the `arguments` property.
+[0m20:11:27.212621 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '25dc75fe-c17d-4aa4-961f-e274956b0389', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC033BB020>]}
+[0m20:11:27.424420 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '25dc75fe-c17d-4aa4-961f-e274956b0389', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC037DC050>]}
+[0m20:11:27.607718 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\manifest.json
+[0m20:11:27.641596 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\semantic_manifest.json
+[0m20:11:27.705765 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\osi_document.json
+[0m20:11:27.816864 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '25dc75fe-c17d-4aa4-961f-e274956b0389', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC038EAEA0>]}
+[0m20:11:27.817791 [info ] [MainThread]: Found 3 models, 1 seed, 16 data tests, 475 macros
+[0m20:11:27.824829 [info ] [MainThread]: 
+[0m20:11:27.825738 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m20:11:27.826471 [info ] [MainThread]: 
+[0m20:11:27.827616 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m20:11:27.837878 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market'
+[0m20:11:27.853226 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market'
+[0m20:11:27.861748 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market'
+[0m20:11:27.998102 [debug] [ThreadPool]: Using postgres connection "list_job_market"
+[0m20:11:27.999733 [debug] [ThreadPool]: On list_job_market: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m20:11:28.000965 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:11:27.999004 [debug] [ThreadPool]: Using postgres connection "list_job_market"
+[0m20:11:28.000386 [debug] [ThreadPool]: Using postgres connection "list_job_market"
+[0m20:11:28.002755 [debug] [ThreadPool]: On list_job_market: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m20:11:28.003413 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:11:28.001970 [debug] [ThreadPool]: On list_job_market: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m20:11:28.004271 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:11:28.057383 [debug] [ThreadPool]: SQL status: SELECT 5 in 0.056 seconds
+[0m20:11:28.059715 [debug] [ThreadPool]: On list_job_market: Close
+[0m20:11:28.060385 [debug] [ThreadPool]: SQL status: SELECT 5 in 0.057 seconds
+[0m20:11:28.062847 [debug] [ThreadPool]: On list_job_market: Close
+[0m20:11:28.061028 [debug] [ThreadPool]: SQL status: SELECT 5 in 0.057 seconds
+[0m20:11:28.065667 [debug] [ThreadPool]: On list_job_market: Close
+[0m20:11:28.067133 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_job_market, now create_job_market_dbt_marts)
+[0m20:11:28.068159 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_job_market, now create_job_market_dbt_reference)
+[0m20:11:28.071176 [debug] [ThreadPool]: Creating schema "database: "job_market"
+schema: "dbt_reference"
+"
+[0m20:11:28.070084 [debug] [ThreadPool]: Creating schema "database: "job_market"
+schema: "dbt_marts"
+"
+[0m20:11:28.068956 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_job_market, now create_job_market_dbt_staging)
+[0m20:11:28.081121 [debug] [ThreadPool]: Using postgres connection "create_job_market_dbt_reference"
+[0m20:11:28.086142 [debug] [ThreadPool]: On create_job_market_dbt_reference: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "create_job_market_dbt_reference"} */
+create schema if not exists "dbt_reference"
+[0m20:11:28.086718 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m20:11:28.084595 [debug] [ThreadPool]: Using postgres connection "create_job_market_dbt_marts"
+[0m20:11:28.085518 [debug] [ThreadPool]: Creating schema "database: "job_market"
+schema: "dbt_staging"
+"
+[0m20:11:28.091382 [debug] [ThreadPool]: Using postgres connection "create_job_market_dbt_staging"
+[0m20:11:28.087666 [debug] [ThreadPool]: On create_job_market_dbt_marts: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "create_job_market_dbt_marts"} */
+create schema if not exists "dbt_marts"
+[0m20:11:28.092799 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m20:11:28.092173 [debug] [ThreadPool]: On create_job_market_dbt_staging: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "create_job_market_dbt_staging"} */
+create schema if not exists "dbt_staging"
+[0m20:11:28.093613 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m20:11:28.114349 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.027 seconds
+[0m20:11:28.116082 [debug] [ThreadPool]: On create_job_market_dbt_reference: COMMIT
+[0m20:11:28.116646 [debug] [ThreadPool]: Using postgres connection "create_job_market_dbt_reference"
+[0m20:11:28.117272 [debug] [ThreadPool]: On create_job_market_dbt_reference: COMMIT
+[0m20:11:28.117907 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.024 seconds
+[0m20:11:28.119427 [debug] [ThreadPool]: On create_job_market_dbt_staging: COMMIT
+[0m20:11:28.120088 [debug] [ThreadPool]: Using postgres connection "create_job_market_dbt_staging"
+[0m20:11:28.120649 [debug] [ThreadPool]: On create_job_market_dbt_staging: COMMIT
+[0m20:11:28.122619 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.030 seconds
+[0m20:11:28.124788 [debug] [ThreadPool]: On create_job_market_dbt_marts: COMMIT
+[0m20:11:28.123378 [debug] [ThreadPool]: SQL status: COMMIT in 0.005 seconds
+[0m20:11:28.126517 [debug] [ThreadPool]: On create_job_market_dbt_reference: Close
+[0m20:11:28.125951 [debug] [ThreadPool]: SQL status: COMMIT in 0.005 seconds
+[0m20:11:28.125355 [debug] [ThreadPool]: Using postgres connection "create_job_market_dbt_marts"
+[0m20:11:28.128306 [debug] [ThreadPool]: On create_job_market_dbt_marts: COMMIT
+[0m20:11:28.127296 [debug] [ThreadPool]: On create_job_market_dbt_staging: Close
+[0m20:11:28.131646 [debug] [ThreadPool]: SQL status: COMMIT in 0.003 seconds
+[0m20:11:28.132354 [debug] [ThreadPool]: On create_job_market_dbt_marts: Close
+[0m20:11:28.135488 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market_dbt_marts'
+[0m20:11:28.146128 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market_dbt_staging'
+[0m20:11:28.236097 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market_dbt_reference'
+[0m20:11:28.241444 [debug] [ThreadPool]: Using postgres connection "list_job_market_dbt_reference"
+[0m20:11:28.145418 [debug] [ThreadPool]: Using postgres connection "list_job_market_dbt_marts"
+[0m20:11:28.238621 [debug] [ThreadPool]: Using postgres connection "list_job_market_dbt_staging"
+[0m20:11:28.243467 [debug] [ThreadPool]: On list_job_market_dbt_staging: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market_dbt_staging"} */
+select
+      'job_market' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_staging'
+    union all
+    select
+      'job_market' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_staging'
+    union all
+    select
+      'job_market' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_staging'
+  
+[0m20:11:28.244038 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:11:28.242089 [debug] [ThreadPool]: On list_job_market_dbt_reference: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market_dbt_reference"} */
+select
+      'job_market' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_reference'
+    union all
+    select
+      'job_market' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_reference'
+    union all
+    select
+      'job_market' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_reference'
+  
+[0m20:11:28.242724 [debug] [ThreadPool]: On list_job_market_dbt_marts: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market_dbt_marts"} */
+select
+      'job_market' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_marts'
+    union all
+    select
+      'job_market' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_marts'
+    union all
+    select
+      'job_market' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_marts'
+  
+[0m20:11:28.245380 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:11:28.244778 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:11:28.302796 [debug] [ThreadPool]: SQL status: SELECT 0 in 0.059 seconds
+[0m20:11:28.305911 [debug] [ThreadPool]: On list_job_market_dbt_staging: ROLLBACK
+[0m20:11:28.304145 [debug] [ThreadPool]: SQL status: SELECT 0 in 0.059 seconds
+[0m20:11:28.303590 [debug] [ThreadPool]: SQL status: SELECT 0 in 0.059 seconds
+[0m20:11:28.310116 [debug] [ThreadPool]: On list_job_market_dbt_reference: ROLLBACK
+[0m20:11:28.308555 [debug] [ThreadPool]: On list_job_market_dbt_staging: Close
+[0m20:11:28.307965 [debug] [ThreadPool]: On list_job_market_dbt_marts: ROLLBACK
+[0m20:11:28.312162 [debug] [ThreadPool]: On list_job_market_dbt_marts: Close
+[0m20:11:28.312754 [debug] [ThreadPool]: On list_job_market_dbt_reference: Close
+[0m20:11:28.321390 [debug] [MainThread]: Using postgres connection "master"
+[0m20:11:28.322177 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m20:11:28.322785 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m20:11:28.361701 [debug] [MainThread]: SQL status: SELECT 0 in 0.039 seconds
+[0m20:11:28.363755 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '25dc75fe-c17d-4aa4-961f-e274956b0389', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC0381FE90>]}
+[0m20:11:28.364527 [debug] [MainThread]: On master: ROLLBACK
+[0m20:11:28.366129 [debug] [MainThread]: On master: COMMIT
+[0m20:11:28.366666 [debug] [MainThread]: Using postgres connection "master"
+[0m20:11:28.367180 [debug] [MainThread]: On master: COMMIT
+[0m20:11:28.369563 [debug] [MainThread]: SQL status: COMMIT in 0.002 seconds
+[0m20:11:28.370143 [debug] [MainThread]: On master: Close
+[0m20:11:28.418357 [debug] [Thread-4 (]: Began running node seed.tech_job_market.skills_dictionary
+[0m20:11:28.419373 [debug] [Thread-1 (]: Began running node model.tech_job_market.stg_job_skill_mentions
+[0m20:11:28.420070 [debug] [Thread-3 (]: Began running node model.tech_job_market.top_skills
+[0m20:11:28.420728 [debug] [Thread-2 (]: Began running node model.tech_job_market.stg_normalized_jobs
+[0m20:11:28.421565 [info ] [Thread-4 (]: 4 of 20 START seed file dbt_reference.skills_dictionary ........................ [RUN]
+[0m20:11:28.425604 [debug] [Thread-4 (]: Acquiring new postgres connection 'seed.tech_job_market.skills_dictionary'
+[0m20:11:28.422604 [info ] [Thread-1 (]: 1 of 20 START sql view model dbt_staging.stg_job_skill_mentions ................ [RUN]
+[0m20:11:28.427352 [debug] [Thread-1 (]: Acquiring new postgres connection 'model.tech_job_market.stg_job_skill_mentions'
+[0m20:11:28.427973 [debug] [Thread-1 (]: Began compiling node model.tech_job_market.stg_job_skill_mentions
+[0m20:11:28.426249 [debug] [Thread-4 (]: Began compiling node seed.tech_job_market.skills_dictionary
+[0m20:11:28.424344 [info ] [Thread-2 (]: 2 of 20 START sql view model dbt_staging.stg_normalized_jobs ................... [RUN]
+[0m20:11:28.441239 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.tech_job_market.stg_normalized_jobs'
+[0m20:11:28.440146 [debug] [Thread-4 (]: Began executing node seed.tech_job_market.skills_dictionary
+[0m20:11:28.423424 [info ] [Thread-3 (]: 3 of 20 START sql view model dbt_marts.top_skills .............................. [RUN]
+[0m20:11:28.439350 [debug] [Thread-1 (]: Writing injected SQL for node "model.tech_job_market.stg_job_skill_mentions"
+[0m20:11:28.441903 [debug] [Thread-2 (]: Began compiling node model.tech_job_market.stg_normalized_jobs
+[0m20:11:28.466474 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.tech_job_market.top_skills'
+[0m20:11:28.475595 [debug] [Thread-3 (]: Began compiling node model.tech_job_market.top_skills
+[0m20:11:28.478999 [debug] [Thread-3 (]: Writing injected SQL for node "model.tech_job_market.top_skills"
+[0m20:11:28.474814 [debug] [Thread-2 (]: Writing injected SQL for node "model.tech_job_market.stg_normalized_jobs"
+[0m20:11:28.501400 [debug] [Thread-4 (]: Using postgres connection "seed.tech_job_market.skills_dictionary"
+[0m20:11:28.502651 [debug] [Thread-4 (]: On seed.tech_job_market.skills_dictionary: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "seed.tech_job_market.skills_dictionary"} */
+
+    create table "job_market"."dbt_reference"."skills_dictionary" ("skill_name" text,"category" text,"synonyms" text,"is_active" boolean)
+  
+[0m20:11:28.503600 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m20:11:28.505704 [debug] [Thread-3 (]: Began executing node model.tech_job_market.top_skills
+[0m20:11:28.506483 [debug] [Thread-1 (]: Began executing node model.tech_job_market.stg_job_skill_mentions
+[0m20:11:28.577771 [debug] [Thread-1 (]: Writing runtime sql for node "model.tech_job_market.stg_job_skill_mentions"
+[0m20:11:28.582185 [debug] [Thread-2 (]: Began executing node model.tech_job_market.stg_normalized_jobs
+[0m20:11:28.581105 [debug] [Thread-4 (]: SQL status: CREATE TABLE in 0.077 seconds
+[0m20:11:28.580402 [debug] [Thread-3 (]: Writing runtime sql for node "model.tech_job_market.top_skills"
+[0m20:11:28.588506 [debug] [Thread-2 (]: Writing runtime sql for node "model.tech_job_market.stg_normalized_jobs"
+[0m20:11:28.640835 [debug] [Thread-4 (]: Using postgres connection "seed.tech_job_market.skills_dictionary"
+[0m20:11:28.642031 [debug] [Thread-4 (]: On seed.tech_job_market.skills_dictionary: 
+          insert into "job_market"."dbt_reference"."skills_dictionary" ("skill_name", "category", "synonyms", "is_active") values
+          (%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,...
+[0m20:11:28.645202 [debug] [Thread-2 (]: Using postgres connection "model.tech_job_market.stg_normalized_jobs"
+[0m20:11:28.647800 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_normalized_jobs"} */
+
+  create view "job_market"."dbt_staging"."stg_normalized_jobs__dbt_tmp"
+    
+    
+  as (
+    with source as (
+
+    select
+        job_id,
+        source,
+        source_job_id,
+        title,
+        company,
+        location_text,
+        remote_type,
+        description,
+        tags,
+        canonical_url,
+        created_at_source,
+        ingested_at,
+        content_hash,
+        run_id,
+        loaded_at
+    from job_market.normalized_jobs
+
+)
+
+select *
+from source
+  );
+[0m20:11:28.648509 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m20:11:28.646238 [debug] [Thread-4 (]: SQL status: INSERT 0 28 in 0.003 seconds
+[0m20:11:28.647113 [debug] [Thread-1 (]: Using postgres connection "model.tech_job_market.stg_job_skill_mentions"
+[0m20:11:28.656464 [debug] [Thread-3 (]: Using postgres connection "model.tech_job_market.top_skills"
+[0m20:11:28.666864 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.top_skills"} */
+
+  create view "job_market"."dbt_marts"."top_skills__dbt_tmp"
+    
+    
+  as (
+    with skill_demand as (
+
+    select
+        snapshot_date,
+        skill_name,
+        skill_category,
+        jobs_count,
+        total_jobs,
+        pct_of_jobs,
+        sources_count,
+        run_id,
+        loaded_at
+    from job_market.gold_daily_skill_demand
+
+),
+
+ranked as (
+
+    select
+        *,
+        row_number() over (
+            partition by snapshot_date, run_id
+            order by jobs_count desc, skill_name asc
+        ) as skill_rank
+    from skill_demand
+
+)
+
+select *
+from ranked
+where skill_rank <= 20
+  );
+[0m20:11:28.666087 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_job_skill_mentions"} */
+
+  create view "job_market"."dbt_staging"."stg_job_skill_mentions__dbt_tmp"
+    
+    
+  as (
+    with source as (
+
+    select
+        job_id,
+        source,
+        skill_name,
+        skill_category,
+        matched_synonym,
+        matched_field,
+        snapshot_date,
+        detected_at,
+        run_id,
+        loaded_at
+    from job_market.job_skill_mentions
+
+)
+
+select *
+from source
+  );
+[0m20:11:28.665120 [debug] [Thread-4 (]: Writing runtime SQL for node "seed.tech_job_market.skills_dictionary"
+[0m20:11:28.667706 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m20:11:28.668365 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m20:11:28.706561 [debug] [Thread-2 (]: SQL status: CREATE VIEW in 0.058 seconds
+[0m20:11:28.726238 [debug] [Thread-2 (]: Using postgres connection "model.tech_job_market.stg_normalized_jobs"
+[0m20:11:28.732877 [debug] [Thread-4 (]: On seed.tech_job_market.skills_dictionary: COMMIT
+[0m20:11:28.733598 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.065 seconds
+[0m20:11:28.734212 [debug] [Thread-3 (]: SQL status: CREATE VIEW in 0.066 seconds
+[0m20:11:28.734889 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_normalized_jobs"} */
+alter table "job_market"."dbt_staging"."stg_normalized_jobs__dbt_tmp" rename to "stg_normalized_jobs"
+[0m20:11:28.735789 [debug] [Thread-4 (]: Using postgres connection "seed.tech_job_market.skills_dictionary"
+[0m20:11:28.741847 [debug] [Thread-1 (]: Using postgres connection "model.tech_job_market.stg_job_skill_mentions"
+[0m20:11:28.746531 [debug] [Thread-3 (]: Using postgres connection "model.tech_job_market.top_skills"
+[0m20:11:28.749082 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.top_skills"} */
+alter table "job_market"."dbt_marts"."top_skills__dbt_tmp" rename to "top_skills"
+[0m20:11:28.748405 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_job_skill_mentions"} */
+alter table "job_market"."dbt_staging"."stg_job_skill_mentions__dbt_tmp" rename to "stg_job_skill_mentions"
+[0m20:11:28.747634 [debug] [Thread-4 (]: On seed.tech_job_market.skills_dictionary: COMMIT
+[0m20:11:28.750032 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.003 seconds
+[0m20:11:28.752884 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: COMMIT
+[0m20:11:28.753639 [debug] [Thread-2 (]: Using postgres connection "model.tech_job_market.stg_normalized_jobs"
+[0m20:11:28.754563 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: COMMIT
+[0m20:11:28.755466 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.006 seconds
+[0m20:11:28.759619 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: COMMIT
+[0m20:11:28.757089 [debug] [Thread-4 (]: SQL status: COMMIT in 0.007 seconds
+[0m20:11:28.756235 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.006 seconds
+[0m20:11:28.760319 [debug] [Thread-3 (]: Using postgres connection "model.tech_job_market.top_skills"
+[0m20:11:28.760965 [debug] [Thread-2 (]: SQL status: COMMIT in 0.003 seconds
+[0m20:11:28.764475 [debug] [Thread-4 (]: On seed.tech_job_market.skills_dictionary: Close
+[0m20:11:28.767140 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: COMMIT
+[0m20:11:28.767965 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: COMMIT
+[0m20:11:28.779204 [debug] [Thread-2 (]: Applying DROP to: "job_market"."dbt_staging"."stg_normalized_jobs__dbt_backup"
+[0m20:11:28.780231 [debug] [Thread-1 (]: Using postgres connection "model.tech_job_market.stg_job_skill_mentions"
+[0m20:11:28.793338 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: COMMIT
+[0m20:11:28.791777 [debug] [Thread-2 (]: Using postgres connection "model.tech_job_market.stg_normalized_jobs"
+[0m20:11:28.794202 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_normalized_jobs"} */
+drop view if exists "job_market"."dbt_staging"."stg_normalized_jobs__dbt_backup" cascade
+[0m20:11:28.792643 [debug] [Thread-3 (]: SQL status: COMMIT in 0.009 seconds
+[0m20:11:28.799465 [debug] [Thread-3 (]: Applying DROP to: "job_market"."dbt_marts"."top_skills__dbt_backup"
+[0m20:11:28.801875 [debug] [Thread-3 (]: Using postgres connection "model.tech_job_market.top_skills"
+[0m20:11:28.800508 [debug] [Thread-1 (]: SQL status: COMMIT in 0.006 seconds
+[0m20:11:28.802743 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '25dc75fe-c17d-4aa4-961f-e274956b0389', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC7EE48C00>]}
+[0m20:11:28.803855 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.top_skills"} */
+drop view if exists "job_market"."dbt_marts"."top_skills__dbt_backup" cascade
+[0m20:11:28.805037 [debug] [Thread-2 (]: SQL status: DROP VIEW in 0.010 seconds
+[0m20:11:28.809797 [debug] [Thread-1 (]: Applying DROP to: "job_market"."dbt_staging"."stg_job_skill_mentions__dbt_backup"
+[0m20:11:28.810863 [info ] [Thread-4 (]: 4 of 20 OK loaded seed file dbt_reference.skills_dictionary .................... [[32mINSERT 28[0m in 0.36s]
+[0m20:11:28.813764 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: Close
+[0m20:11:28.814498 [debug] [Thread-3 (]: SQL status: DROP VIEW in 0.003 seconds
+[0m20:11:28.815804 [debug] [Thread-1 (]: Using postgres connection "model.tech_job_market.stg_job_skill_mentions"
+[0m20:11:28.816914 [debug] [Thread-4 (]: Finished running node seed.tech_job_market.skills_dictionary
+[0m20:11:28.819475 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: Close
+[0m20:11:28.820519 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '25dc75fe-c17d-4aa4-961f-e274956b0389', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC03A97BB0>]}
+[0m20:11:28.821377 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_job_skill_mentions"} */
+drop view if exists "job_market"."dbt_staging"."stg_job_skill_mentions__dbt_backup" cascade
+[0m20:11:28.823694 [info ] [Thread-2 (]: 2 of 20 OK created sql view model dbt_staging.stg_normalized_jobs .............. [[32mCREATE VIEW[0m in 0.38s]
+[0m20:11:28.826562 [debug] [Thread-2 (]: Finished running node model.tech_job_market.stg_normalized_jobs
+[0m20:11:28.825017 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '25dc75fe-c17d-4aa4-961f-e274956b0389', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC03289C50>]}
+[0m20:11:28.830135 [debug] [Thread-4 (]: Began running node test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88
+[0m20:11:28.827279 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.002 seconds
+[0m20:11:28.835503 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: Close
+[0m20:11:28.829247 [info ] [Thread-3 (]: 3 of 20 OK created sql view model dbt_marts.top_skills ......................... [[32mCREATE VIEW[0m in 0.36s]
+[0m20:11:28.838486 [debug] [Thread-3 (]: Finished running node model.tech_job_market.top_skills
+[0m20:11:28.831502 [info ] [Thread-4 (]: 5 of 20 START test accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow  [RUN]
+[0m20:11:28.836499 [debug] [Thread-2 (]: Began running node test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48
+[0m20:11:28.840067 [debug] [Thread-3 (]: Began running node test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603
+[0m20:11:28.841701 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '25dc75fe-c17d-4aa4-961f-e274956b0389', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC031B6350>]}
+[0m20:11:28.843527 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly seed.tech_job_market.skills_dictionary, now test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88)
+[0m20:11:28.845179 [info ] [Thread-2 (]: 6 of 20 START test not_null_stg_normalized_jobs_job_id ......................... [RUN]
+[0m20:11:28.849948 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.tech_job_market.stg_normalized_jobs, now test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48)
+[0m20:11:28.847959 [info ] [Thread-1 (]: 1 of 20 OK created sql view model dbt_staging.stg_job_skill_mentions ........... [[32mCREATE VIEW[0m in 0.41s]
+[0m20:11:28.848825 [debug] [Thread-4 (]: Began compiling node test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88
+[0m20:11:28.850835 [debug] [Thread-2 (]: Began compiling node test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48
+[0m20:11:28.846325 [info ] [Thread-3 (]: 7 of 20 START test not_null_stg_normalized_jobs_run_id ......................... [RUN]
+[0m20:11:28.852381 [debug] [Thread-1 (]: Finished running node model.tech_job_market.stg_job_skill_mentions
+[0m20:11:28.860184 [debug] [Thread-4 (]: Writing injected SQL for node "test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88"
+[0m20:11:28.877469 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.tech_job_market.top_skills, now test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603)
+[0m20:11:28.878474 [debug] [Thread-2 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48"
+[0m20:11:28.879657 [debug] [Thread-1 (]: Began running node test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595
+[0m20:11:28.881236 [debug] [Thread-3 (]: Began compiling node test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603
+[0m20:11:28.889571 [debug] [Thread-3 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603"
+[0m20:11:28.882254 [info ] [Thread-1 (]: 8 of 20 START test not_null_stg_normalized_jobs_source ......................... [RUN]
+[0m20:11:28.890797 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.tech_job_market.stg_job_skill_mentions, now test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595)
+[0m20:11:28.891472 [debug] [Thread-1 (]: Began compiling node test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595
+[0m20:11:28.899587 [debug] [Thread-1 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595"
+[0m20:11:28.892179 [debug] [Thread-4 (]: Began executing node test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88
+[0m20:11:28.928451 [debug] [Thread-3 (]: Began executing node test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603
+[0m20:11:28.938749 [debug] [Thread-3 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603"
+[0m20:11:28.934863 [debug] [Thread-4 (]: Writing runtime sql for node "test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88"
+[0m20:11:28.939756 [debug] [Thread-2 (]: Began executing node test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48
+[0m20:11:28.944349 [debug] [Thread-2 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48"
+[0m20:11:28.940712 [debug] [Thread-1 (]: Began executing node test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595
+[0m20:11:28.948609 [debug] [Thread-1 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595"
+[0m20:11:28.951295 [debug] [Thread-4 (]: Using postgres connection "test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88"
+[0m20:11:28.952786 [debug] [Thread-4 (]: On test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        source as value_field,
+        count(*) as n_records
+
+    from "job_market"."dbt_staging"."stg_normalized_jobs"
+    group by source
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'remoteok','arbeitnow'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:28.953581 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m20:11:28.952088 [debug] [Thread-2 (]: Using postgres connection "test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48"
+[0m20:11:28.955392 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select job_id
+from "job_market"."dbt_staging"."stg_normalized_jobs"
+where job_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:28.956084 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m20:11:28.956862 [debug] [Thread-1 (]: Using postgres connection "test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595"
+[0m20:11:28.954629 [debug] [Thread-3 (]: Using postgres connection "test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603"
+[0m20:11:28.958634 [debug] [Thread-3 (]: On test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select run_id
+from "job_market"."dbt_staging"."stg_normalized_jobs"
+where run_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:28.959426 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m20:11:28.957868 [debug] [Thread-1 (]: On test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select source
+from "job_market"."dbt_staging"."stg_normalized_jobs"
+where source is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:28.960330 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m20:11:28.986361 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.030 seconds
+[0m20:11:28.993127 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48: ROLLBACK
+[0m20:11:28.995237 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48: Close
+[0m20:11:28.997776 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.037 seconds
+[0m20:11:29.000690 [debug] [Thread-1 (]: On test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595: ROLLBACK
+[0m20:11:28.996926 [info ] [Thread-2 (]: 6 of 20 PASS not_null_stg_normalized_jobs_job_id ............................... [[32mPASS[0m in 0.15s]
+[0m20:11:29.001734 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.048 seconds
+[0m20:11:29.002383 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.043 seconds
+[0m20:11:29.003029 [debug] [Thread-1 (]: On test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595: Close
+[0m20:11:29.004028 [debug] [Thread-2 (]: Finished running node test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48
+[0m20:11:29.006434 [debug] [Thread-4 (]: On test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88: ROLLBACK
+[0m20:11:29.008475 [debug] [Thread-3 (]: On test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603: ROLLBACK
+[0m20:11:29.009450 [debug] [Thread-2 (]: Began running node test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c
+[0m20:11:29.013420 [debug] [Thread-4 (]: On test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88: Close
+[0m20:11:29.011118 [info ] [Thread-1 (]: 8 of 20 PASS not_null_stg_normalized_jobs_source ............................... [[32mPASS[0m in 0.12s]
+[0m20:11:29.014283 [debug] [Thread-3 (]: On test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603: Close
+[0m20:11:29.017271 [debug] [Thread-1 (]: Finished running node test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595
+[0m20:11:29.018745 [debug] [Thread-1 (]: Began running node test.tech_job_market.not_null_top_skills_jobs_count.5857946209
+[0m20:11:29.016093 [info ] [Thread-4 (]: 5 of 20 PASS accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow ... [[32mPASS[0m in 0.17s]
+[0m20:11:29.012642 [info ] [Thread-2 (]: 9 of 20 START test not_null_stg_normalized_jobs_title .......................... [RUN]
+[0m20:11:29.019730 [info ] [Thread-1 (]: 10 of 20 START test not_null_top_skills_jobs_count ............................. [RUN]
+[0m20:11:29.022738 [debug] [Thread-4 (]: Finished running node test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88
+[0m20:11:29.020985 [info ] [Thread-3 (]: 7 of 20 PASS not_null_stg_normalized_jobs_run_id ............................... [[32mPASS[0m in 0.14s]
+[0m20:11:29.023869 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48, now test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c)
+[0m20:11:29.024666 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595, now test.tech_job_market.not_null_top_skills_jobs_count.5857946209)
+[0m20:11:29.025552 [debug] [Thread-4 (]: Began running node test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856
+[0m20:11:29.026740 [debug] [Thread-3 (]: Finished running node test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603
+[0m20:11:29.027624 [debug] [Thread-2 (]: Began compiling node test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c
+[0m20:11:29.028337 [debug] [Thread-1 (]: Began compiling node test.tech_job_market.not_null_top_skills_jobs_count.5857946209
+[0m20:11:29.030396 [debug] [Thread-3 (]: Began running node test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0
+[0m20:11:29.029321 [info ] [Thread-4 (]: 11 of 20 START test not_null_top_skills_pct_of_jobs ............................ [RUN]
+[0m20:11:29.038288 [debug] [Thread-2 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c"
+[0m20:11:29.046218 [debug] [Thread-1 (]: Writing injected SQL for node "test.tech_job_market.not_null_top_skills_jobs_count.5857946209"
+[0m20:11:29.048112 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88, now test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856)
+[0m20:11:29.049386 [debug] [Thread-4 (]: Began compiling node test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856
+[0m20:11:29.056951 [debug] [Thread-4 (]: Writing injected SQL for node "test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856"
+[0m20:11:29.047216 [info ] [Thread-3 (]: 12 of 20 START test not_null_top_skills_skill_name ............................. [RUN]
+[0m20:11:29.058047 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603, now test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0)
+[0m20:11:29.058739 [debug] [Thread-3 (]: Began compiling node test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0
+[0m20:11:29.065772 [debug] [Thread-3 (]: Writing injected SQL for node "test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0"
+[0m20:11:29.067492 [debug] [Thread-2 (]: Began executing node test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c
+[0m20:11:29.072300 [debug] [Thread-2 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c"
+[0m20:11:29.068314 [debug] [Thread-1 (]: Began executing node test.tech_job_market.not_null_top_skills_jobs_count.5857946209
+[0m20:11:29.077700 [debug] [Thread-1 (]: Writing runtime sql for node "test.tech_job_market.not_null_top_skills_jobs_count.5857946209"
+[0m20:11:29.078502 [debug] [Thread-3 (]: Began executing node test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0
+[0m20:11:29.083524 [debug] [Thread-3 (]: Writing runtime sql for node "test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0"
+[0m20:11:29.079236 [debug] [Thread-4 (]: Began executing node test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856
+[0m20:11:29.088166 [debug] [Thread-4 (]: Writing runtime sql for node "test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856"
+[0m20:11:29.084542 [debug] [Thread-2 (]: Using postgres connection "test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c"
+[0m20:11:29.089385 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select title
+from "job_market"."dbt_staging"."stg_normalized_jobs"
+where title is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:29.090217 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m20:11:29.091601 [debug] [Thread-1 (]: Using postgres connection "test.tech_job_market.not_null_top_skills_jobs_count.5857946209"
+[0m20:11:29.093151 [debug] [Thread-1 (]: On test.tech_job_market.not_null_top_skills_jobs_count.5857946209: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_top_skills_jobs_count.5857946209"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select jobs_count
+from "job_market"."dbt_marts"."top_skills"
+where jobs_count is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:29.093794 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m20:11:29.094463 [debug] [Thread-4 (]: Using postgres connection "test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856"
+[0m20:11:29.092413 [debug] [Thread-3 (]: Using postgres connection "test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0"
+[0m20:11:29.096312 [debug] [Thread-3 (]: On test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select skill_name
+from "job_market"."dbt_marts"."top_skills"
+where skill_name is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:29.096996 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m20:11:29.095515 [debug] [Thread-4 (]: On test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select pct_of_jobs
+from "job_market"."dbt_marts"."top_skills"
+where pct_of_jobs is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:29.097855 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m20:11:29.124088 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.027 seconds
+[0m20:11:29.127947 [debug] [Thread-3 (]: On test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0: ROLLBACK
+[0m20:11:29.125546 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.035 seconds
+[0m20:11:29.124907 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.031 seconds
+[0m20:11:29.133259 [debug] [Thread-1 (]: On test.tech_job_market.not_null_top_skills_jobs_count.5857946209: ROLLBACK
+[0m20:11:29.131197 [debug] [Thread-3 (]: On test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0: Close
+[0m20:11:29.130366 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c: ROLLBACK
+[0m20:11:29.135459 [debug] [Thread-1 (]: On test.tech_job_market.not_null_top_skills_jobs_count.5857946209: Close
+[0m20:11:29.134777 [info ] [Thread-3 (]: 12 of 20 PASS not_null_top_skills_skill_name ................................... [[32mPASS[0m in 0.08s]
+[0m20:11:29.137822 [debug] [Thread-3 (]: Finished running node test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0
+[0m20:11:29.136489 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c: Close
+[0m20:11:29.140335 [debug] [Thread-3 (]: Began running node test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565
+[0m20:11:29.139346 [info ] [Thread-1 (]: 10 of 20 PASS not_null_top_skills_jobs_count ................................... [[32mPASS[0m in 0.11s]
+[0m20:11:29.143994 [debug] [Thread-1 (]: Finished running node test.tech_job_market.not_null_top_skills_jobs_count.5857946209
+[0m20:11:29.145731 [debug] [Thread-1 (]: Began running node test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b
+[0m20:11:29.144886 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.047 seconds
+[0m20:11:29.143052 [info ] [Thread-2 (]: 9 of 20 PASS not_null_stg_normalized_jobs_title ................................ [[32mPASS[0m in 0.12s]
+[0m20:11:29.141768 [info ] [Thread-3 (]: 13 of 20 START test not_null_top_skills_skill_rank ............................. [RUN]
+[0m20:11:29.149693 [debug] [Thread-4 (]: On test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856: ROLLBACK
+[0m20:11:29.147247 [info ] [Thread-1 (]: 14 of 20 START test not_null_top_skills_snapshot_date .......................... [RUN]
+[0m20:11:29.151107 [debug] [Thread-2 (]: Finished running node test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c
+[0m20:11:29.151908 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0, now test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565)
+[0m20:11:29.154569 [debug] [Thread-3 (]: Began compiling node test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565
+[0m20:11:29.153818 [debug] [Thread-2 (]: Began running node test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9
+[0m20:11:29.152785 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_top_skills_jobs_count.5857946209, now test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b)
+[0m20:11:29.155554 [debug] [Thread-4 (]: On test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856: Close
+[0m20:11:29.162303 [debug] [Thread-3 (]: Writing injected SQL for node "test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565"
+[0m20:11:29.164484 [debug] [Thread-1 (]: Began compiling node test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b
+[0m20:11:29.163562 [info ] [Thread-2 (]: 15 of 20 START test not_null_top_skills_total_jobs ............................. [RUN]
+[0m20:11:29.166121 [info ] [Thread-4 (]: 11 of 20 PASS not_null_top_skills_pct_of_jobs .................................. [[32mPASS[0m in 0.12s]
+[0m20:11:29.173637 [debug] [Thread-1 (]: Writing injected SQL for node "test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b"
+[0m20:11:29.174628 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c, now test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9)
+[0m20:11:29.177339 [debug] [Thread-2 (]: Began compiling node test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9
+[0m20:11:29.184371 [debug] [Thread-2 (]: Writing injected SQL for node "test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9"
+[0m20:11:29.175786 [debug] [Thread-4 (]: Finished running node test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856
+[0m20:11:29.176707 [debug] [Thread-3 (]: Began executing node test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565
+[0m20:11:29.189627 [debug] [Thread-3 (]: Writing runtime sql for node "test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565"
+[0m20:11:29.185474 [debug] [Thread-4 (]: Began running node test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6
+[0m20:11:29.190799 [info ] [Thread-4 (]: 16 of 20 START test not_null_stg_job_skill_mentions_job_id ..................... [RUN]
+[0m20:11:29.192499 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856, now test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6)
+[0m20:11:29.193138 [debug] [Thread-4 (]: Began compiling node test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6
+[0m20:11:29.193794 [debug] [Thread-2 (]: Began executing node test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9
+[0m20:11:29.191767 [debug] [Thread-1 (]: Began executing node test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b
+[0m20:11:29.201184 [debug] [Thread-4 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6"
+[0m20:11:29.205063 [debug] [Thread-2 (]: Writing runtime sql for node "test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9"
+[0m20:11:29.209321 [debug] [Thread-1 (]: Writing runtime sql for node "test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b"
+[0m20:11:29.210129 [debug] [Thread-3 (]: Using postgres connection "test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565"
+[0m20:11:29.211448 [debug] [Thread-3 (]: On test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select skill_rank
+from "job_market"."dbt_marts"."top_skills"
+where skill_rank is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:29.212300 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m20:11:29.214191 [debug] [Thread-2 (]: Using postgres connection "test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9"
+[0m20:11:29.216336 [debug] [Thread-2 (]: On test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select total_jobs
+from "job_market"."dbt_marts"."top_skills"
+where total_jobs is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:29.217037 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m20:11:29.217737 [debug] [Thread-1 (]: Using postgres connection "test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b"
+[0m20:11:29.215507 [debug] [Thread-4 (]: Began executing node test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6
+[0m20:11:29.222811 [debug] [Thread-4 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6"
+[0m20:11:29.218705 [debug] [Thread-1 (]: On test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select snapshot_date
+from "job_market"."dbt_marts"."top_skills"
+where snapshot_date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:29.224249 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m20:11:29.226336 [debug] [Thread-4 (]: Using postgres connection "test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6"
+[0m20:11:29.227293 [debug] [Thread-4 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select job_id
+from "job_market"."dbt_staging"."stg_job_skill_mentions"
+where job_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:29.227965 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m20:11:29.245898 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.029 seconds
+[0m20:11:29.249254 [debug] [Thread-2 (]: On test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9: ROLLBACK
+[0m20:11:29.246727 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.034 seconds
+[0m20:11:29.251394 [debug] [Thread-3 (]: On test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565: ROLLBACK
+[0m20:11:29.252135 [debug] [Thread-2 (]: On test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9: Close
+[0m20:11:29.254338 [debug] [Thread-3 (]: On test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565: Close
+[0m20:11:29.253372 [info ] [Thread-2 (]: 15 of 20 PASS not_null_top_skills_total_jobs ................................... [[32mPASS[0m in 0.08s]
+[0m20:11:29.256125 [debug] [Thread-2 (]: Finished running node test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9
+[0m20:11:29.257848 [debug] [Thread-2 (]: Began running node test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c
+[0m20:11:29.257189 [info ] [Thread-3 (]: 13 of 20 PASS not_null_top_skills_skill_rank ................................... [[32mPASS[0m in 0.11s]
+[0m20:11:29.259906 [debug] [Thread-3 (]: Finished running node test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565
+[0m20:11:29.261465 [debug] [Thread-3 (]: Began running node test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046
+[0m20:11:29.260743 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.036 seconds
+[0m20:11:29.258830 [info ] [Thread-2 (]: 17 of 20 START test not_null_stg_job_skill_mentions_run_id ..................... [RUN]
+[0m20:11:29.265911 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9, now test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c)
+[0m20:11:29.266658 [debug] [Thread-2 (]: Began compiling node test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c
+[0m20:11:29.264857 [debug] [Thread-1 (]: On test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b: ROLLBACK
+[0m20:11:29.262276 [info ] [Thread-3 (]: 18 of 20 START test not_null_stg_job_skill_mentions_skill_category ............. [RUN]
+[0m20:11:29.275674 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565, now test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046)
+[0m20:11:29.274509 [debug] [Thread-2 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c"
+[0m20:11:29.276372 [debug] [Thread-3 (]: Began compiling node test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046
+[0m20:11:29.284933 [debug] [Thread-3 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046"
+[0m20:11:29.285689 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.058 seconds
+[0m20:11:29.277031 [debug] [Thread-1 (]: On test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b: Close
+[0m20:11:29.289377 [debug] [Thread-2 (]: Began executing node test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c
+[0m20:11:29.288427 [debug] [Thread-4 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6: ROLLBACK
+[0m20:11:29.294222 [debug] [Thread-2 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c"
+[0m20:11:29.290550 [info ] [Thread-1 (]: 14 of 20 PASS not_null_top_skills_snapshot_date ................................ [[32mPASS[0m in 0.14s]
+[0m20:11:29.296236 [debug] [Thread-1 (]: Finished running node test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b
+[0m20:11:29.298376 [debug] [Thread-1 (]: Began running node test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4
+[0m20:11:29.297652 [debug] [Thread-4 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6: Close
+[0m20:11:29.296984 [debug] [Thread-3 (]: Began executing node test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046
+[0m20:11:29.299287 [info ] [Thread-1 (]: 19 of 20 START test not_null_stg_job_skill_mentions_skill_name ................. [RUN]
+[0m20:11:29.304742 [debug] [Thread-3 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046"
+[0m20:11:29.300785 [info ] [Thread-4 (]: 16 of 20 PASS not_null_stg_job_skill_mentions_job_id ........................... [[32mPASS[0m in 0.11s]
+[0m20:11:29.305987 [debug] [Thread-2 (]: Using postgres connection "test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c"
+[0m20:11:29.306757 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b, now test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4)
+[0m20:11:29.309564 [debug] [Thread-1 (]: Began compiling node test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4
+[0m20:11:29.308837 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select run_id
+from "job_market"."dbt_staging"."stg_job_skill_mentions"
+where run_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:29.308102 [debug] [Thread-4 (]: Finished running node test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6
+[0m20:11:29.318354 [debug] [Thread-4 (]: Began running node test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264
+[0m20:11:29.317507 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m20:11:29.319183 [debug] [Thread-3 (]: Using postgres connection "test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046"
+[0m20:11:29.316528 [debug] [Thread-1 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4"
+[0m20:11:29.319849 [info ] [Thread-4 (]: 20 of 20 START test not_null_stg_job_skill_mentions_snapshot_date .............. [RUN]
+[0m20:11:29.322221 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6, now test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264)
+[0m20:11:29.321071 [debug] [Thread-3 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select skill_category
+from "job_market"."dbt_staging"."stg_job_skill_mentions"
+where skill_category is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:29.324252 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m20:11:29.323360 [debug] [Thread-4 (]: Began compiling node test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264
+[0m20:11:29.332937 [debug] [Thread-4 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264"
+[0m20:11:29.333763 [debug] [Thread-1 (]: Began executing node test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4
+[0m20:11:29.337704 [debug] [Thread-1 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4"
+[0m20:11:29.339925 [debug] [Thread-4 (]: Began executing node test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264
+[0m20:11:29.344098 [debug] [Thread-4 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264"
+[0m20:11:29.345558 [debug] [Thread-1 (]: Using postgres connection "test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4"
+[0m20:11:29.346810 [debug] [Thread-1 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select skill_name
+from "job_market"."dbt_staging"."stg_job_skill_mentions"
+where skill_name is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:29.347940 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m20:11:29.349256 [debug] [Thread-4 (]: Using postgres connection "test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264"
+[0m20:11:29.349952 [debug] [Thread-4 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select snapshot_date
+from "job_market"."dbt_staging"."stg_job_skill_mentions"
+where snapshot_date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:11:29.350667 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m20:11:29.351654 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.034 seconds
+[0m20:11:29.354210 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c: ROLLBACK
+[0m20:11:29.356920 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c: Close
+[0m20:11:29.358559 [info ] [Thread-2 (]: 17 of 20 PASS not_null_stg_job_skill_mentions_run_id ........................... [[32mPASS[0m in 0.09s]
+[0m20:11:29.360076 [debug] [Thread-2 (]: Finished running node test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c
+[0m20:11:29.361758 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.037 seconds
+[0m20:11:29.364507 [debug] [Thread-3 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046: ROLLBACK
+[0m20:11:29.366672 [debug] [Thread-3 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046: Close
+[0m20:11:29.368365 [info ] [Thread-3 (]: 18 of 20 PASS not_null_stg_job_skill_mentions_skill_category ................... [[32mPASS[0m in 0.09s]
+[0m20:11:29.370052 [debug] [Thread-3 (]: Finished running node test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046
+[0m20:11:29.389731 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.039 seconds
+[0m20:11:29.393107 [debug] [Thread-4 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264: ROLLBACK
+[0m20:11:29.390616 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.043 seconds
+[0m20:11:29.395558 [debug] [Thread-1 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4: ROLLBACK
+[0m20:11:29.396410 [debug] [Thread-4 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264: Close
+[0m20:11:29.397875 [info ] [Thread-4 (]: 20 of 20 PASS not_null_stg_job_skill_mentions_snapshot_date .................... [[32mPASS[0m in 0.08s]
+[0m20:11:29.400311 [debug] [Thread-4 (]: Finished running node test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264
+[0m20:11:29.399145 [debug] [Thread-1 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4: Close
+[0m20:11:29.401818 [info ] [Thread-1 (]: 19 of 20 PASS not_null_stg_job_skill_mentions_skill_name ....................... [[32mPASS[0m in 0.09s]
+[0m20:11:29.403333 [debug] [Thread-1 (]: Finished running node test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4
+[0m20:11:29.406685 [debug] [MainThread]: On master: COMMIT
+[0m20:11:29.407624 [debug] [MainThread]: Using postgres connection "master"
+[0m20:11:29.408288 [debug] [MainThread]: On master: COMMIT
+[0m20:11:29.408825 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m20:11:29.440940 [debug] [MainThread]: SQL status: COMMIT in 0.032 seconds
+[0m20:11:29.441673 [debug] [MainThread]: On master: Close
+[0m20:11:29.442526 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m20:11:29.443251 [debug] [MainThread]: Connection 'create_job_market_dbt_marts' was properly closed.
+[0m20:11:29.443709 [debug] [MainThread]: Connection 'create_job_market_dbt_reference' was properly closed.
+[0m20:11:29.444126 [debug] [MainThread]: Connection 'create_job_market_dbt_staging' was properly closed.
+[0m20:11:29.444556 [debug] [MainThread]: Connection 'list_job_market_dbt_marts' was properly closed.
+[0m20:11:29.444963 [debug] [MainThread]: Connection 'list_job_market_dbt_staging' was properly closed.
+[0m20:11:29.445364 [debug] [MainThread]: Connection 'list_job_market_dbt_reference' was properly closed.
+[0m20:11:29.445884 [debug] [MainThread]: Connection 'test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264' was properly closed.
+[0m20:11:29.446510 [debug] [MainThread]: Connection 'test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4' was properly closed.
+[0m20:11:29.447009 [debug] [MainThread]: Connection 'test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c' was properly closed.
+[0m20:11:29.447501 [debug] [MainThread]: Connection 'test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046' was properly closed.
+[0m20:11:29.448799 [info ] [MainThread]: 
+[0m20:11:29.449585 [info ] [MainThread]: Finished running 1 seed, 16 data tests, 3 view models in 0 hours 0 minutes and 1.62 seconds (1.62s).
+[0m20:11:29.456115 [debug] [MainThread]: Command end result
+[0m20:11:29.544211 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\manifest.json
+[0m20:11:29.550733 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\semantic_manifest.json
+[0m20:11:29.557039 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\osi_document.json
+[0m20:11:29.570895 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\run_results.json
+[0m20:11:29.571523 [info ] [MainThread]: 
+[0m20:11:29.572379 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m20:11:29.573147 [info ] [MainThread]: 
+[0m20:11:29.573850 [info ] [MainThread]: Done. PASS=20 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=20
+[0m20:11:29.574813 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m20:11:29.576510 [debug] [MainThread]: Command `dbt build` succeeded at 20:11:29.576323 after 8.29 seconds
+[0m20:11:29.577174 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC011F1970>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC01AC2750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC01AC2390>]}
+[0m20:11:29.577804 [debug] [MainThread]: Flushing usage events
+[0m20:11:30.785589 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:11:53.484456 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274AADA0AD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274A85F4CD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274AD6039D0>]}
+
+
+============================== 20:11:53.492259 | 61b17172-d291-4f1d-b092-9ab11068b048 ==============================
+[0m20:11:53.492259 [info ] [MainThread]: Running with dbt=1.12.0-b3
+[0m20:11:53.493358 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'use_colors': 'True', 'invocation_command': 'dbt seed --profiles-dir .', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\Kevin\\tech-job-market-pipeline\\dbt\\logs'}
+[0m20:11:53.855088 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '61b17172-d291-4f1d-b092-9ab11068b048', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274AD552D70>]}
+[0m20:11:53.983581 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '61b17172-d291-4f1d-b092-9ab11068b048', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274AD86DE10>]}
+[0m20:11:53.986384 [info ] [MainThread]: Registered adapter: postgres=1.10.2
+[0m20:11:54.536435 [debug] [MainThread]: checksum: 1cfe832fac09856184aba3f5b7b599c5ae68451e1384be4a2a8271244efa7f2e, vars: {}, profile: tech_job_market, target: dev, version: 1.12.0b3
+[0m20:11:54.847484 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m20:11:54.848154 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m20:11:54.848677 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m20:11:54.972035 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '61b17172-d291-4f1d-b092-9ab11068b048', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274ADB07B50>]}
+[0m20:11:55.136395 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\manifest.json
+[0m20:11:55.143506 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\semantic_manifest.json
+[0m20:11:55.195571 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\osi_document.json
+[0m20:11:55.219942 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '61b17172-d291-4f1d-b092-9ab11068b048', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274ADE31E50>]}
+[0m20:11:55.220797 [info ] [MainThread]: Found 3 models, 1 seed, 16 data tests, 475 macros
+[0m20:11:55.221698 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '61b17172-d291-4f1d-b092-9ab11068b048', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274ADE09D30>]}
+[0m20:11:55.225753 [info ] [MainThread]: 
+[0m20:11:55.226559 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m20:11:55.227482 [info ] [MainThread]: 
+[0m20:11:55.228650 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m20:11:55.230722 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market'
+[0m20:11:55.385841 [debug] [ThreadPool]: Using postgres connection "list_job_market"
+[0m20:11:55.386563 [debug] [ThreadPool]: On list_job_market: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m20:11:55.387098 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:11:55.425227 [debug] [ThreadPool]: SQL status: SELECT 8 in 0.038 seconds
+[0m20:11:55.427468 [debug] [ThreadPool]: On list_job_market: Close
+[0m20:11:55.435926 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market_dbt_reference'
+[0m20:11:55.446226 [debug] [ThreadPool]: Using postgres connection "list_job_market_dbt_reference"
+[0m20:11:55.447994 [debug] [ThreadPool]: On list_job_market_dbt_reference: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market_dbt_reference"} */
+select
+      'job_market' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_reference'
+    union all
+    select
+      'job_market' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_reference'
+    union all
+    select
+      'job_market' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_reference'
+  
+[0m20:11:55.448595 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:11:55.447273 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market_dbt_marts'
+[0m20:11:55.453196 [debug] [ThreadPool]: Using postgres connection "list_job_market_dbt_marts"
+[0m20:11:55.450164 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market_dbt_staging'
+[0m20:11:55.454055 [debug] [ThreadPool]: On list_job_market_dbt_marts: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market_dbt_marts"} */
+select
+      'job_market' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_marts'
+    union all
+    select
+      'job_market' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_marts'
+    union all
+    select
+      'job_market' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_marts'
+  
+[0m20:11:55.458019 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:11:55.457366 [debug] [ThreadPool]: Using postgres connection "list_job_market_dbt_staging"
+[0m20:11:55.458872 [debug] [ThreadPool]: On list_job_market_dbt_staging: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market_dbt_staging"} */
+select
+      'job_market' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_staging'
+    union all
+    select
+      'job_market' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_staging'
+    union all
+    select
+      'job_market' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_staging'
+  
+[0m20:11:55.459438 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:11:55.486182 [debug] [ThreadPool]: SQL status: SELECT 1 in 0.028 seconds
+[0m20:11:55.488386 [debug] [ThreadPool]: On list_job_market_dbt_marts: ROLLBACK
+[0m20:11:55.490255 [debug] [ThreadPool]: On list_job_market_dbt_marts: Close
+[0m20:11:55.493302 [debug] [ThreadPool]: SQL status: SELECT 2 in 0.034 seconds
+[0m20:11:55.495167 [debug] [ThreadPool]: On list_job_market_dbt_staging: ROLLBACK
+[0m20:11:55.495780 [debug] [ThreadPool]: SQL status: SELECT 1 in 0.047 seconds
+[0m20:11:55.497647 [debug] [ThreadPool]: On list_job_market_dbt_reference: ROLLBACK
+[0m20:11:55.498170 [debug] [ThreadPool]: On list_job_market_dbt_staging: Close
+[0m20:11:55.499956 [debug] [ThreadPool]: On list_job_market_dbt_reference: Close
+[0m20:11:55.508383 [debug] [MainThread]: Using postgres connection "master"
+[0m20:11:55.509218 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m20:11:55.509873 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m20:11:55.539362 [debug] [MainThread]: SQL status: SELECT 3 in 0.029 seconds
+[0m20:11:55.541510 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '61b17172-d291-4f1d-b092-9ab11068b048', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274AE00DCC0>]}
+[0m20:11:55.542255 [debug] [MainThread]: On master: ROLLBACK
+[0m20:11:55.543770 [debug] [MainThread]: On master: COMMIT
+[0m20:11:55.544302 [debug] [MainThread]: Using postgres connection "master"
+[0m20:11:55.544806 [debug] [MainThread]: On master: COMMIT
+[0m20:11:55.547172 [debug] [MainThread]: SQL status: COMMIT in 0.002 seconds
+[0m20:11:55.547703 [debug] [MainThread]: On master: Close
+[0m20:11:55.555324 [debug] [Thread-1 (]: Began running node seed.tech_job_market.skills_dictionary
+[0m20:11:55.556279 [info ] [Thread-1 (]: 1 of 1 START seed file dbt_reference.skills_dictionary ......................... [RUN]
+[0m20:11:55.557439 [debug] [Thread-1 (]: Acquiring new postgres connection 'seed.tech_job_market.skills_dictionary'
+[0m20:11:55.558043 [debug] [Thread-1 (]: Began compiling node seed.tech_job_market.skills_dictionary
+[0m20:11:55.558632 [debug] [Thread-1 (]: Began executing node seed.tech_job_market.skills_dictionary
+[0m20:11:55.612896 [debug] [Thread-1 (]: Using postgres connection "seed.tech_job_market.skills_dictionary"
+[0m20:11:55.613717 [debug] [Thread-1 (]: On seed.tech_job_market.skills_dictionary: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "seed.tech_job_market.skills_dictionary"} */
+truncate table "job_market"."dbt_reference"."skills_dictionary"
+[0m20:11:55.614321 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m20:11:55.644983 [debug] [Thread-1 (]: SQL status: TRUNCATE TABLE in 0.030 seconds
+[0m20:11:55.694325 [debug] [Thread-1 (]: Using postgres connection "seed.tech_job_market.skills_dictionary"
+[0m20:11:55.695105 [debug] [Thread-1 (]: On seed.tech_job_market.skills_dictionary: 
+          insert into "job_market"."dbt_reference"."skills_dictionary" ("skill_name", "category", "synonyms", "is_active") values
+          (%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,...
+[0m20:11:55.698466 [debug] [Thread-1 (]: SQL status: INSERT 0 28 in 0.003 seconds
+[0m20:11:55.708111 [debug] [Thread-1 (]: Writing runtime SQL for node "seed.tech_job_market.skills_dictionary"
+[0m20:11:55.737269 [debug] [Thread-1 (]: On seed.tech_job_market.skills_dictionary: COMMIT
+[0m20:11:55.738033 [debug] [Thread-1 (]: Using postgres connection "seed.tech_job_market.skills_dictionary"
+[0m20:11:55.738656 [debug] [Thread-1 (]: On seed.tech_job_market.skills_dictionary: COMMIT
+[0m20:11:55.757650 [debug] [Thread-1 (]: SQL status: COMMIT in 0.018 seconds
+[0m20:11:55.761055 [debug] [Thread-1 (]: On seed.tech_job_market.skills_dictionary: Close
+[0m20:11:55.765349 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '61b17172-d291-4f1d-b092-9ab11068b048', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274AE035E50>]}
+[0m20:11:55.766412 [info ] [Thread-1 (]: 1 of 1 OK loaded seed file dbt_reference.skills_dictionary ..................... [[32mINSERT 28[0m in 0.20s]
+[0m20:11:55.767717 [debug] [Thread-1 (]: Finished running node seed.tech_job_market.skills_dictionary
+[0m20:11:55.770148 [debug] [MainThread]: On master: COMMIT
+[0m20:11:55.770691 [debug] [MainThread]: Using postgres connection "master"
+[0m20:11:55.771171 [debug] [MainThread]: On master: COMMIT
+[0m20:11:55.771687 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m20:11:55.794463 [debug] [MainThread]: SQL status: COMMIT in 0.023 seconds
+[0m20:11:55.795179 [debug] [MainThread]: On master: Close
+[0m20:11:55.795964 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m20:11:55.796561 [debug] [MainThread]: Connection 'list_job_market' was properly closed.
+[0m20:11:55.797154 [debug] [MainThread]: Connection 'list_job_market_dbt_reference' was properly closed.
+[0m20:11:55.797628 [debug] [MainThread]: Connection 'list_job_market_dbt_marts' was properly closed.
+[0m20:11:55.798076 [debug] [MainThread]: Connection 'list_job_market_dbt_staging' was properly closed.
+[0m20:11:55.798519 [debug] [MainThread]: Connection 'seed.tech_job_market.skills_dictionary' was properly closed.
+[0m20:11:55.799043 [info ] [MainThread]: 
+[0m20:11:55.799805 [info ] [MainThread]: Finished running 1 seed in 0 hours 0 minutes and 0.57 seconds (0.57s).
+[0m20:11:55.801332 [debug] [MainThread]: Command end result
+[0m20:11:55.853387 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\manifest.json
+[0m20:11:55.860299 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\semantic_manifest.json
+[0m20:11:55.866888 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\osi_document.json
+[0m20:11:55.881278 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\run_results.json
+[0m20:11:55.882060 [info ] [MainThread]: 
+[0m20:11:55.883027 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m20:11:55.883775 [info ] [MainThread]: 
+[0m20:11:55.884531 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m20:11:55.886273 [debug] [MainThread]: Command `dbt seed` succeeded at 20:11:55.886078 after 2.67 seconds
+[0m20:11:55.886974 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274AE674940>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274A6DB1810>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000274AD84C2D0>]}
+[0m20:11:55.887650 [debug] [MainThread]: Flushing usage events
+[0m20:11:56.731467 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:12:01.661053 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020165F7CAD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000201637D8CD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000201687E79D0>]}
+
+
+============================== 20:12:01.668544 | 3b9820c3-91ee-4122-aa16-1afe35ee9e43 ==============================
+[0m20:12:01.668544 [info ] [MainThread]: Running with dbt=1.12.0-b3
+[0m20:12:01.669652 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'invocation_command': 'dbt run --profiles-dir .', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\Kevin\\tech-job-market-pipeline\\dbt\\logs'}
+[0m20:12:02.037929 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '3b9820c3-91ee-4122-aa16-1afe35ee9e43', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020168732D70>]}
+[0m20:12:02.165488 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '3b9820c3-91ee-4122-aa16-1afe35ee9e43', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020168A49E10>]}
+[0m20:12:02.168174 [info ] [MainThread]: Registered adapter: postgres=1.10.2
+[0m20:12:02.719069 [debug] [MainThread]: checksum: 1cfe832fac09856184aba3f5b7b599c5ae68451e1384be4a2a8271244efa7f2e, vars: {}, profile: tech_job_market, target: dev, version: 1.12.0b3
+[0m20:12:03.010863 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m20:12:03.011575 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m20:12:03.012222 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m20:12:03.156542 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '3b9820c3-91ee-4122-aa16-1afe35ee9e43', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020168CE7B50>]}
+[0m20:12:03.321642 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\manifest.json
+[0m20:12:03.328137 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\semantic_manifest.json
+[0m20:12:03.379969 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\osi_document.json
+[0m20:12:03.406171 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '3b9820c3-91ee-4122-aa16-1afe35ee9e43', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002016901C320>]}
+[0m20:12:03.407015 [info ] [MainThread]: Found 3 models, 1 seed, 16 data tests, 475 macros
+[0m20:12:03.407772 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '3b9820c3-91ee-4122-aa16-1afe35ee9e43', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020168FED9B0>]}
+[0m20:12:03.411771 [info ] [MainThread]: 
+[0m20:12:03.412662 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m20:12:03.413377 [info ] [MainThread]: 
+[0m20:12:03.414477 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m20:12:03.422456 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market'
+[0m20:12:03.429602 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market'
+[0m20:12:03.590659 [debug] [ThreadPool]: Using postgres connection "list_job_market"
+[0m20:12:03.592112 [debug] [ThreadPool]: On list_job_market: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m20:12:03.592836 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:12:03.591441 [debug] [ThreadPool]: Using postgres connection "list_job_market"
+[0m20:12:03.593755 [debug] [ThreadPool]: On list_job_market: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m20:12:03.594299 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:12:03.632306 [debug] [ThreadPool]: SQL status: SELECT 8 in 0.039 seconds
+[0m20:12:03.633023 [debug] [ThreadPool]: SQL status: SELECT 8 in 0.039 seconds
+[0m20:12:03.636857 [debug] [ThreadPool]: On list_job_market: Close
+[0m20:12:03.635079 [debug] [ThreadPool]: On list_job_market: Close
+[0m20:12:03.640460 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market_dbt_marts'
+[0m20:12:03.650963 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market_dbt_reference'
+[0m20:12:03.655611 [debug] [ThreadPool]: Using postgres connection "list_job_market_dbt_reference"
+[0m20:12:03.657173 [debug] [ThreadPool]: On list_job_market_dbt_reference: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market_dbt_reference"} */
+select
+      'job_market' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_reference'
+    union all
+    select
+      'job_market' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_reference'
+    union all
+    select
+      'job_market' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_reference'
+  
+[0m20:12:03.652253 [debug] [ThreadPool]: Using postgres connection "list_job_market_dbt_marts"
+[0m20:12:03.656545 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market_dbt_staging'
+[0m20:12:03.661545 [debug] [ThreadPool]: Using postgres connection "list_job_market_dbt_staging"
+[0m20:12:03.658431 [debug] [ThreadPool]: On list_job_market_dbt_marts: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market_dbt_marts"} */
+select
+      'job_market' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_marts'
+    union all
+    select
+      'job_market' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_marts'
+    union all
+    select
+      'job_market' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_marts'
+  
+[0m20:12:03.657747 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:12:03.662262 [debug] [ThreadPool]: On list_job_market_dbt_staging: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market_dbt_staging"} */
+select
+      'job_market' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_staging'
+    union all
+    select
+      'job_market' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_staging'
+    union all
+    select
+      'job_market' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_staging'
+  
+[0m20:12:03.663736 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:12:03.662899 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:12:03.693836 [debug] [ThreadPool]: SQL status: SELECT 1 in 0.036 seconds
+[0m20:12:03.696891 [debug] [ThreadPool]: On list_job_market_dbt_reference: ROLLBACK
+[0m20:12:03.694635 [debug] [ThreadPool]: SQL status: SELECT 2 in 0.031 seconds
+[0m20:12:03.699883 [debug] [ThreadPool]: On list_job_market_dbt_staging: ROLLBACK
+[0m20:12:03.700614 [debug] [ThreadPool]: On list_job_market_dbt_reference: Close
+[0m20:12:03.697937 [debug] [ThreadPool]: SQL status: SELECT 1 in 0.035 seconds
+[0m20:12:03.702621 [debug] [ThreadPool]: On list_job_market_dbt_marts: ROLLBACK
+[0m20:12:03.703273 [debug] [ThreadPool]: On list_job_market_dbt_staging: Close
+[0m20:12:03.705241 [debug] [ThreadPool]: On list_job_market_dbt_marts: Close
+[0m20:12:03.714549 [debug] [MainThread]: Using postgres connection "master"
+[0m20:12:03.715315 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m20:12:03.716046 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m20:12:03.745995 [debug] [MainThread]: SQL status: SELECT 3 in 0.030 seconds
+[0m20:12:03.748341 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '3b9820c3-91ee-4122-aa16-1afe35ee9e43', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002016922A0D0>]}
+[0m20:12:03.749113 [debug] [MainThread]: On master: ROLLBACK
+[0m20:12:03.750781 [debug] [MainThread]: On master: COMMIT
+[0m20:12:03.751479 [debug] [MainThread]: Using postgres connection "master"
+[0m20:12:03.752400 [debug] [MainThread]: On master: COMMIT
+[0m20:12:03.755628 [debug] [MainThread]: SQL status: COMMIT in 0.002 seconds
+[0m20:12:03.756422 [debug] [MainThread]: On master: Close
+[0m20:12:03.764502 [debug] [Thread-1 (]: Began running node model.tech_job_market.stg_job_skill_mentions
+[0m20:12:03.765319 [debug] [Thread-3 (]: Began running node model.tech_job_market.top_skills
+[0m20:12:03.765998 [debug] [Thread-2 (]: Began running node model.tech_job_market.stg_normalized_jobs
+[0m20:12:03.767036 [info ] [Thread-1 (]: 1 of 3 START sql view model dbt_staging.stg_job_skill_mentions ................. [RUN]
+[0m20:12:03.769754 [debug] [Thread-1 (]: Acquiring new postgres connection 'model.tech_job_market.stg_job_skill_mentions'
+[0m20:12:03.770694 [debug] [Thread-1 (]: Began compiling node model.tech_job_market.stg_job_skill_mentions
+[0m20:12:03.781504 [debug] [Thread-1 (]: Writing injected SQL for node "model.tech_job_market.stg_job_skill_mentions"
+[0m20:12:03.768848 [info ] [Thread-2 (]: 2 of 3 START sql view model dbt_staging.stg_normalized_jobs .................... [RUN]
+[0m20:12:03.767766 [info ] [Thread-3 (]: 3 of 3 START sql view model dbt_marts.top_skills ............................... [RUN]
+[0m20:12:03.784051 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.tech_job_market.top_skills'
+[0m20:12:03.784829 [debug] [Thread-3 (]: Began compiling node model.tech_job_market.top_skills
+[0m20:12:03.783184 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.tech_job_market.stg_normalized_jobs'
+[0m20:12:03.788865 [debug] [Thread-2 (]: Began compiling node model.tech_job_market.stg_normalized_jobs
+[0m20:12:03.791646 [debug] [Thread-2 (]: Writing injected SQL for node "model.tech_job_market.stg_normalized_jobs"
+[0m20:12:03.787926 [debug] [Thread-3 (]: Writing injected SQL for node "model.tech_job_market.top_skills"
+[0m20:12:03.793211 [debug] [Thread-1 (]: Began executing node model.tech_job_market.stg_job_skill_mentions
+[0m20:12:03.820460 [debug] [Thread-2 (]: Began executing node model.tech_job_market.stg_normalized_jobs
+[0m20:12:03.821504 [debug] [Thread-3 (]: Began executing node model.tech_job_market.top_skills
+[0m20:12:03.865010 [debug] [Thread-2 (]: Writing runtime sql for node "model.tech_job_market.stg_normalized_jobs"
+[0m20:12:03.868286 [debug] [Thread-1 (]: Writing runtime sql for node "model.tech_job_market.stg_job_skill_mentions"
+[0m20:12:03.873653 [debug] [Thread-3 (]: Writing runtime sql for node "model.tech_job_market.top_skills"
+[0m20:12:03.876024 [debug] [Thread-3 (]: Using postgres connection "model.tech_job_market.top_skills"
+[0m20:12:03.877636 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.top_skills"} */
+
+  create view "job_market"."dbt_marts"."top_skills__dbt_tmp"
+    
+    
+  as (
+    with skill_demand as (
+
+    select
+        snapshot_date,
+        skill_name,
+        skill_category,
+        jobs_count,
+        total_jobs,
+        pct_of_jobs,
+        sources_count,
+        run_id,
+        loaded_at
+    from job_market.gold_daily_skill_demand
+
+),
+
+ranked as (
+
+    select
+        *,
+        row_number() over (
+            partition by snapshot_date, run_id
+            order by jobs_count desc, skill_name asc
+        ) as skill_rank
+    from skill_demand
+
+)
+
+select *
+from ranked
+where skill_rank <= 20
+  );
+[0m20:12:03.879063 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m20:12:03.878404 [debug] [Thread-1 (]: Using postgres connection "model.tech_job_market.stg_job_skill_mentions"
+[0m20:12:03.876921 [debug] [Thread-2 (]: Using postgres connection "model.tech_job_market.stg_normalized_jobs"
+[0m20:12:03.880728 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_normalized_jobs"} */
+
+  create view "job_market"."dbt_staging"."stg_normalized_jobs__dbt_tmp"
+    
+    
+  as (
+    with source as (
+
+    select
+        job_id,
+        source,
+        source_job_id,
+        title,
+        company,
+        location_text,
+        remote_type,
+        description,
+        tags,
+        canonical_url,
+        created_at_source,
+        ingested_at,
+        content_hash,
+        run_id,
+        loaded_at
+    from job_market.normalized_jobs
+
+)
+
+select *
+from source
+  );
+[0m20:12:03.881485 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m20:12:03.880013 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_job_skill_mentions"} */
+
+  create view "job_market"."dbt_staging"."stg_job_skill_mentions__dbt_tmp"
+    
+    
+  as (
+    with source as (
+
+    select
+        job_id,
+        source,
+        skill_name,
+        skill_category,
+        matched_synonym,
+        matched_field,
+        snapshot_date,
+        detected_at,
+        run_id,
+        loaded_at
+    from job_market.job_skill_mentions
+
+)
+
+select *
+from source
+  );
+[0m20:12:03.882441 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m20:12:03.907233 [debug] [Thread-3 (]: SQL status: CREATE VIEW in 0.028 seconds
+[0m20:12:03.918302 [debug] [Thread-3 (]: Using postgres connection "model.tech_job_market.top_skills"
+[0m20:12:03.920439 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.top_skills"} */
+alter table "job_market"."dbt_marts"."top_skills" rename to "top_skills__dbt_backup"
+[0m20:12:03.919736 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.037 seconds
+[0m20:12:03.919047 [debug] [Thread-2 (]: SQL status: CREATE VIEW in 0.038 seconds
+[0m20:12:03.930120 [debug] [Thread-2 (]: Using postgres connection "model.tech_job_market.stg_normalized_jobs"
+[0m20:12:03.925973 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.005 seconds
+[0m20:12:03.925293 [debug] [Thread-1 (]: Using postgres connection "model.tech_job_market.stg_job_skill_mentions"
+[0m20:12:03.930805 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_normalized_jobs"} */
+alter table "job_market"."dbt_staging"."stg_normalized_jobs" rename to "stg_normalized_jobs__dbt_backup"
+[0m20:12:03.934984 [debug] [Thread-3 (]: Using postgres connection "model.tech_job_market.top_skills"
+[0m20:12:03.936600 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.top_skills"} */
+alter table "job_market"."dbt_marts"."top_skills__dbt_tmp" rename to "top_skills"
+[0m20:12:03.935661 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_job_skill_mentions"} */
+alter table "job_market"."dbt_staging"."stg_job_skill_mentions" rename to "stg_job_skill_mentions__dbt_backup"
+[0m20:12:03.938039 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m20:12:03.943332 [debug] [Thread-2 (]: Using postgres connection "model.tech_job_market.stg_normalized_jobs"
+[0m20:12:03.944836 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_normalized_jobs"} */
+alter table "job_market"."dbt_staging"."stg_normalized_jobs__dbt_tmp" rename to "stg_normalized_jobs"
+[0m20:12:03.944165 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.007 seconds
+[0m20:12:03.950199 [debug] [Thread-1 (]: Using postgres connection "model.tech_job_market.stg_job_skill_mentions"
+[0m20:12:03.951498 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_job_skill_mentions"} */
+alter table "job_market"."dbt_staging"."stg_job_skill_mentions__dbt_tmp" rename to "stg_job_skill_mentions"
+[0m20:12:03.950876 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.005 seconds
+[0m20:12:03.945531 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.008 seconds
+[0m20:12:03.972786 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.020 seconds
+[0m20:12:03.993938 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: COMMIT
+[0m20:12:03.998084 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: COMMIT
+[0m20:12:04.002331 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: COMMIT
+[0m20:12:04.003605 [debug] [Thread-2 (]: Using postgres connection "model.tech_job_market.stg_normalized_jobs"
+[0m20:12:04.004813 [debug] [Thread-3 (]: Using postgres connection "model.tech_job_market.top_skills"
+[0m20:12:04.006149 [debug] [Thread-1 (]: Using postgres connection "model.tech_job_market.stg_job_skill_mentions"
+[0m20:12:04.007328 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: COMMIT
+[0m20:12:04.008361 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: COMMIT
+[0m20:12:04.009284 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: COMMIT
+[0m20:12:04.013838 [debug] [Thread-2 (]: SQL status: COMMIT in 0.003 seconds
+[0m20:12:04.023712 [debug] [Thread-3 (]: SQL status: COMMIT in 0.013 seconds
+[0m20:12:04.033912 [debug] [Thread-3 (]: Applying DROP to: "job_market"."dbt_marts"."top_skills__dbt_backup"
+[0m20:12:04.024710 [debug] [Thread-1 (]: SQL status: COMMIT in 0.014 seconds
+[0m20:12:04.036962 [debug] [Thread-2 (]: Applying DROP to: "job_market"."dbt_staging"."stg_normalized_jobs__dbt_backup"
+[0m20:12:04.044868 [debug] [Thread-3 (]: Using postgres connection "model.tech_job_market.top_skills"
+[0m20:12:04.048870 [debug] [Thread-1 (]: Applying DROP to: "job_market"."dbt_staging"."stg_job_skill_mentions__dbt_backup"
+[0m20:12:04.052993 [debug] [Thread-1 (]: Using postgres connection "model.tech_job_market.stg_job_skill_mentions"
+[0m20:12:04.050962 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.top_skills"} */
+drop view if exists "job_market"."dbt_marts"."top_skills__dbt_backup" cascade
+[0m20:12:04.050233 [debug] [Thread-2 (]: Using postgres connection "model.tech_job_market.stg_normalized_jobs"
+[0m20:12:04.055303 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_normalized_jobs"} */
+drop view if exists "job_market"."dbt_staging"."stg_normalized_jobs__dbt_backup" cascade
+[0m20:12:04.054049 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "model.tech_job_market.stg_job_skill_mentions"} */
+drop view if exists "job_market"."dbt_staging"."stg_job_skill_mentions__dbt_backup" cascade
+[0m20:12:04.064100 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.008 seconds
+[0m20:12:04.071577 [debug] [Thread-1 (]: On model.tech_job_market.stg_job_skill_mentions: Close
+[0m20:12:04.072890 [debug] [Thread-3 (]: SQL status: DROP VIEW in 0.018 seconds
+[0m20:12:04.078083 [debug] [Thread-3 (]: On model.tech_job_market.top_skills: Close
+[0m20:12:04.074115 [debug] [Thread-2 (]: SQL status: DROP VIEW in 0.018 seconds
+[0m20:12:04.085069 [debug] [Thread-2 (]: On model.tech_job_market.stg_normalized_jobs: Close
+[0m20:12:04.088690 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '3b9820c3-91ee-4122-aa16-1afe35ee9e43', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002016923EA50>]}
+[0m20:12:04.089794 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '3b9820c3-91ee-4122-aa16-1afe35ee9e43', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020169824730>]}
+[0m20:12:04.090509 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '3b9820c3-91ee-4122-aa16-1afe35ee9e43', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002016642CC00>]}
+[0m20:12:04.091809 [info ] [Thread-1 (]: 1 of 3 OK created sql view model dbt_staging.stg_job_skill_mentions ............ [[32mCREATE VIEW[0m in 0.31s]
+[0m20:12:04.096188 [debug] [Thread-1 (]: Finished running node model.tech_job_market.stg_job_skill_mentions
+[0m20:12:04.094779 [info ] [Thread-2 (]: 2 of 3 OK created sql view model dbt_staging.stg_normalized_jobs ............... [[32mCREATE VIEW[0m in 0.30s]
+[0m20:12:04.098292 [debug] [Thread-2 (]: Finished running node model.tech_job_market.stg_normalized_jobs
+[0m20:12:04.093219 [info ] [Thread-3 (]: 3 of 3 OK created sql view model dbt_marts.top_skills .......................... [[32mCREATE VIEW[0m in 0.30s]
+[0m20:12:04.100519 [debug] [Thread-3 (]: Finished running node model.tech_job_market.top_skills
+[0m20:12:04.103983 [debug] [MainThread]: On master: COMMIT
+[0m20:12:04.105176 [debug] [MainThread]: Using postgres connection "master"
+[0m20:12:04.106050 [debug] [MainThread]: On master: COMMIT
+[0m20:12:04.106721 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m20:12:04.140220 [debug] [MainThread]: SQL status: COMMIT in 0.033 seconds
+[0m20:12:04.141040 [debug] [MainThread]: On master: Close
+[0m20:12:04.142011 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m20:12:04.142750 [debug] [MainThread]: Connection 'list_job_market' was properly closed.
+[0m20:12:04.143377 [debug] [MainThread]: Connection 'list_job_market' was properly closed.
+[0m20:12:04.143962 [debug] [MainThread]: Connection 'list_job_market_dbt_marts' was properly closed.
+[0m20:12:04.144600 [debug] [MainThread]: Connection 'list_job_market_dbt_reference' was properly closed.
+[0m20:12:04.145256 [debug] [MainThread]: Connection 'list_job_market_dbt_staging' was properly closed.
+[0m20:12:04.145942 [debug] [MainThread]: Connection 'model.tech_job_market.stg_job_skill_mentions' was properly closed.
+[0m20:12:04.146474 [debug] [MainThread]: Connection 'model.tech_job_market.stg_normalized_jobs' was properly closed.
+[0m20:12:04.147064 [debug] [MainThread]: Connection 'model.tech_job_market.top_skills' was properly closed.
+[0m20:12:04.147693 [info ] [MainThread]: 
+[0m20:12:04.148572 [info ] [MainThread]: Finished running 3 view models in 0 hours 0 minutes and 0.73 seconds (0.73s).
+[0m20:12:04.150462 [debug] [MainThread]: Command end result
+[0m20:12:04.220978 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\manifest.json
+[0m20:12:04.232633 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\semantic_manifest.json
+[0m20:12:04.242005 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\osi_document.json
+[0m20:12:04.259114 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\run_results.json
+[0m20:12:04.259906 [info ] [MainThread]: 
+[0m20:12:04.260991 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m20:12:04.262011 [info ] [MainThread]: 
+[0m20:12:04.263032 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3
+[0m20:12:04.266120 [debug] [MainThread]: Command `dbt run` succeeded at 20:12:04.265753 after 2.86 seconds
+[0m20:12:04.266958 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000201692DF4D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020168CF64D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000201687F38C0>]}
+[0m20:12:04.267947 [debug] [MainThread]: Flushing usage events
+[0m20:12:05.232145 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:12:10.939313 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E962730AD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E95FF74CD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E964F939D0>]}
+
+
+============================== 20:12:10.949369 | 95a189d3-a6d8-4f18-b4e3-faa1d431465d ==============================
+[0m20:12:10.949369 [info ] [MainThread]: Running with dbt=1.12.0-b3
+[0m20:12:10.950949 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt test --profiles-dir .', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\Kevin\\tech-job-market-pipeline\\dbt\\logs'}
+[0m20:12:11.433638 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '95a189d3-a6d8-4f18-b4e3-faa1d431465d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E964EE2D70>]}
+[0m20:12:11.591594 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '95a189d3-a6d8-4f18-b4e3-faa1d431465d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E965291E10>]}
+[0m20:12:11.595358 [info ] [MainThread]: Registered adapter: postgres=1.10.2
+[0m20:12:12.306147 [debug] [MainThread]: checksum: 1cfe832fac09856184aba3f5b7b599c5ae68451e1384be4a2a8271244efa7f2e, vars: {}, profile: tech_job_market, target: dev, version: 1.12.0b3
+[0m20:12:12.687682 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m20:12:12.688456 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m20:12:12.689027 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m20:12:12.848931 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '95a189d3-a6d8-4f18-b4e3-faa1d431465d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E965527B50>]}
+[0m20:12:13.049253 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\manifest.json
+[0m20:12:13.058239 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\semantic_manifest.json
+[0m20:12:13.120689 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\osi_document.json
+[0m20:12:13.171213 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '95a189d3-a6d8-4f18-b4e3-faa1d431465d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E9657AE300>]}
+[0m20:12:13.172253 [info ] [MainThread]: Found 3 models, 1 seed, 16 data tests, 475 macros
+[0m20:12:13.173279 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '95a189d3-a6d8-4f18-b4e3-faa1d431465d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E9658CDD30>]}
+[0m20:12:13.179079 [info ] [MainThread]: 
+[0m20:12:13.180037 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m20:12:13.180951 [info ] [MainThread]: 
+[0m20:12:13.182139 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m20:12:13.192482 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market_dbt_reference'
+[0m20:12:13.202949 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market_dbt_marts'
+[0m20:12:13.232217 [debug] [ThreadPool]: Acquiring new postgres connection 'list_job_market_dbt_staging'
+[0m20:12:13.427429 [debug] [ThreadPool]: Using postgres connection "list_job_market_dbt_marts"
+[0m20:12:13.430781 [debug] [ThreadPool]: On list_job_market_dbt_marts: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market_dbt_marts"} */
+select
+      'job_market' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_marts'
+    union all
+    select
+      'job_market' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_marts'
+    union all
+    select
+      'job_market' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_marts'
+  
+[0m20:12:13.429852 [debug] [ThreadPool]: Using postgres connection "list_job_market_dbt_staging"
+[0m20:12:13.428765 [debug] [ThreadPool]: Using postgres connection "list_job_market_dbt_reference"
+[0m20:12:13.431775 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:12:13.432869 [debug] [ThreadPool]: On list_job_market_dbt_staging: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market_dbt_staging"} */
+select
+      'job_market' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_staging'
+    union all
+    select
+      'job_market' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_staging'
+    union all
+    select
+      'job_market' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_staging'
+  
+[0m20:12:13.435464 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:12:13.433884 [debug] [ThreadPool]: On list_job_market_dbt_reference: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "list_job_market_dbt_reference"} */
+select
+      'job_market' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_reference'
+    union all
+    select
+      'job_market' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_reference'
+    union all
+    select
+      'job_market' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_reference'
+  
+[0m20:12:13.436841 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:12:13.484828 [debug] [ThreadPool]: SQL status: SELECT 2 in 0.049 seconds
+[0m20:12:13.488363 [debug] [ThreadPool]: On list_job_market_dbt_staging: ROLLBACK
+[0m20:12:13.489887 [debug] [ThreadPool]: SQL status: SELECT 1 in 0.058 seconds
+[0m20:12:13.491795 [debug] [ThreadPool]: On list_job_market_dbt_marts: ROLLBACK
+[0m20:12:13.492524 [debug] [ThreadPool]: On list_job_market_dbt_staging: Close
+[0m20:12:13.489192 [debug] [ThreadPool]: SQL status: SELECT 1 in 0.052 seconds
+[0m20:12:13.495696 [debug] [ThreadPool]: On list_job_market_dbt_reference: ROLLBACK
+[0m20:12:13.496490 [debug] [ThreadPool]: On list_job_market_dbt_marts: Close
+[0m20:12:13.498787 [debug] [ThreadPool]: On list_job_market_dbt_reference: Close
+[0m20:12:13.510029 [debug] [MainThread]: Using postgres connection "master"
+[0m20:12:13.511492 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m20:12:13.512291 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m20:12:13.558203 [debug] [MainThread]: SQL status: SELECT 3 in 0.046 seconds
+[0m20:12:13.560679 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '95a189d3-a6d8-4f18-b4e3-faa1d431465d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E965B90940>]}
+[0m20:12:13.562042 [debug] [MainThread]: On master: ROLLBACK
+[0m20:12:13.564077 [debug] [MainThread]: On master: COMMIT
+[0m20:12:13.564685 [debug] [MainThread]: Using postgres connection "master"
+[0m20:12:13.565249 [debug] [MainThread]: On master: COMMIT
+[0m20:12:13.567781 [debug] [MainThread]: SQL status: COMMIT in 0.002 seconds
+[0m20:12:13.568819 [debug] [MainThread]: On master: Close
+[0m20:12:13.578632 [debug] [Thread-1 (]: Began running node test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88
+[0m20:12:13.580088 [debug] [Thread-3 (]: Began running node test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c
+[0m20:12:13.580904 [debug] [Thread-4 (]: Began running node test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046
+[0m20:12:13.581621 [debug] [Thread-2 (]: Began running node test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6
+[0m20:12:13.582341 [info ] [Thread-1 (]: 1 of 16 START test accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow  [RUN]
+[0m20:12:13.583167 [info ] [Thread-3 (]: 3 of 16 START test not_null_stg_job_skill_mentions_run_id ...................... [RUN]
+[0m20:12:13.584359 [info ] [Thread-4 (]: 4 of 16 START test not_null_stg_job_skill_mentions_skill_category .............. [RUN]
+[0m20:12:13.587004 [debug] [Thread-1 (]: Acquiring new postgres connection 'test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88'
+[0m20:12:13.588050 [debug] [Thread-3 (]: Acquiring new postgres connection 'test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c'
+[0m20:12:13.585418 [info ] [Thread-2 (]: 2 of 16 START test not_null_stg_job_skill_mentions_job_id ...................... [RUN]
+[0m20:12:13.589187 [debug] [Thread-4 (]: Acquiring new postgres connection 'test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046'
+[0m20:12:13.589984 [debug] [Thread-1 (]: Began compiling node test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88
+[0m20:12:13.590744 [debug] [Thread-3 (]: Began compiling node test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c
+[0m20:12:13.591659 [debug] [Thread-2 (]: Acquiring new postgres connection 'test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6'
+[0m20:12:13.592676 [debug] [Thread-4 (]: Began compiling node test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046
+[0m20:12:13.640873 [debug] [Thread-1 (]: Writing injected SQL for node "test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88"
+[0m20:12:13.649494 [debug] [Thread-3 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c"
+[0m20:12:13.650474 [debug] [Thread-2 (]: Began compiling node test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6
+[0m20:12:13.667506 [debug] [Thread-2 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6"
+[0m20:12:13.659199 [debug] [Thread-4 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046"
+[0m20:12:13.670076 [debug] [Thread-1 (]: Began executing node test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88
+[0m20:12:13.708680 [debug] [Thread-1 (]: Writing runtime sql for node "test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88"
+[0m20:12:13.709975 [debug] [Thread-2 (]: Began executing node test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6
+[0m20:12:13.716056 [debug] [Thread-2 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6"
+[0m20:12:13.716866 [debug] [Thread-3 (]: Began executing node test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c
+[0m20:12:13.711446 [debug] [Thread-4 (]: Began executing node test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046
+[0m20:12:13.727274 [debug] [Thread-4 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046"
+[0m20:12:13.722259 [debug] [Thread-3 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c"
+[0m20:12:13.728438 [debug] [Thread-1 (]: Using postgres connection "test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88"
+[0m20:12:13.730132 [debug] [Thread-1 (]: On test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        source as value_field,
+        count(*) as n_records
+
+    from "job_market"."dbt_staging"."stg_normalized_jobs"
+    group by source
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'remoteok','arbeitnow'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:13.731839 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m20:12:13.731019 [debug] [Thread-2 (]: Using postgres connection "test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6"
+[0m20:12:13.734205 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select job_id
+from "job_market"."dbt_staging"."stg_job_skill_mentions"
+where job_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:13.736344 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m20:12:13.733074 [debug] [Thread-4 (]: Using postgres connection "test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046"
+[0m20:12:13.735441 [debug] [Thread-3 (]: Using postgres connection "test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c"
+[0m20:12:13.738553 [debug] [Thread-3 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select run_id
+from "job_market"."dbt_staging"."stg_job_skill_mentions"
+where run_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:13.739553 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m20:12:13.737634 [debug] [Thread-4 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select skill_category
+from "job_market"."dbt_staging"."stg_job_skill_mentions"
+where skill_category is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:13.740671 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m20:12:13.765316 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.033 seconds
+[0m20:12:13.774566 [debug] [Thread-1 (]: On test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88: ROLLBACK
+[0m20:12:13.775650 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.036 seconds
+[0m20:12:13.779944 [debug] [Thread-3 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c: ROLLBACK
+[0m20:12:13.776685 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.040 seconds
+[0m20:12:13.784253 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6: ROLLBACK
+[0m20:12:13.781869 [debug] [Thread-1 (]: On test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88: Close
+[0m20:12:13.781045 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.040 seconds
+[0m20:12:13.788797 [debug] [Thread-4 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046: ROLLBACK
+[0m20:12:13.789626 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6: Close
+[0m20:12:13.785243 [debug] [Thread-3 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c: Close
+[0m20:12:13.790650 [info ] [Thread-1 (]: 1 of 16 PASS accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow ... [[32mPASS[0m in 0.20s]
+[0m20:12:13.796236 [debug] [Thread-1 (]: Finished running node test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88
+[0m20:12:13.793023 [info ] [Thread-2 (]: 2 of 16 PASS not_null_stg_job_skill_mentions_job_id ............................ [[32mPASS[0m in 0.20s]
+[0m20:12:13.794114 [debug] [Thread-4 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046: Close
+[0m20:12:13.798310 [debug] [Thread-1 (]: Began running node test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4
+[0m20:12:13.797470 [info ] [Thread-3 (]: 3 of 16 PASS not_null_stg_job_skill_mentions_run_id ............................ [[32mPASS[0m in 0.21s]
+[0m20:12:13.800013 [debug] [Thread-2 (]: Finished running node test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6
+[0m20:12:13.800939 [info ] [Thread-1 (]: 5 of 16 START test not_null_stg_job_skill_mentions_skill_name .................. [RUN]
+[0m20:12:13.803818 [debug] [Thread-3 (]: Finished running node test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c
+[0m20:12:13.805022 [debug] [Thread-2 (]: Began running node test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264
+[0m20:12:13.802177 [info ] [Thread-4 (]: 4 of 16 PASS not_null_stg_job_skill_mentions_skill_category .................... [[32mPASS[0m in 0.21s]
+[0m20:12:13.806376 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.tech_job_market.accepted_values_stg_normalized_jobs_source__remoteok__arbeitnow.8d8a9c0f88, now test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4)
+[0m20:12:13.807483 [debug] [Thread-3 (]: Began running node test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48
+[0m20:12:13.809617 [debug] [Thread-4 (]: Finished running node test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046
+[0m20:12:13.810837 [debug] [Thread-1 (]: Began compiling node test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4
+[0m20:12:13.808433 [info ] [Thread-2 (]: 6 of 16 START test not_null_stg_job_skill_mentions_snapshot_date ............... [RUN]
+[0m20:12:13.813474 [debug] [Thread-4 (]: Began running node test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603
+[0m20:12:13.812433 [info ] [Thread-3 (]: 7 of 16 START test not_null_stg_normalized_jobs_job_id ......................... [RUN]
+[0m20:12:13.824198 [debug] [Thread-1 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4"
+[0m20:12:13.825382 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_job_skill_mentions_job_id.82842dd1a6, now test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264)
+[0m20:12:13.829720 [debug] [Thread-2 (]: Began compiling node test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264
+[0m20:12:13.826388 [info ] [Thread-4 (]: 8 of 16 START test not_null_stg_normalized_jobs_run_id ......................... [RUN]
+[0m20:12:13.840904 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_job_skill_mentions_skill_category.692000f046, now test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603)
+[0m20:12:13.827806 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_job_skill_mentions_run_id.2adcaebe3c, now test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48)
+[0m20:12:13.839605 [debug] [Thread-2 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264"
+[0m20:12:13.841883 [debug] [Thread-4 (]: Began compiling node test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603
+[0m20:12:13.842968 [debug] [Thread-3 (]: Began compiling node test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48
+[0m20:12:13.864879 [debug] [Thread-3 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48"
+[0m20:12:13.854855 [debug] [Thread-1 (]: Began executing node test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4
+[0m20:12:13.854027 [debug] [Thread-4 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603"
+[0m20:12:13.871024 [debug] [Thread-1 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4"
+[0m20:12:13.872480 [debug] [Thread-2 (]: Began executing node test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264
+[0m20:12:13.877452 [debug] [Thread-2 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264"
+[0m20:12:13.879425 [debug] [Thread-3 (]: Began executing node test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48
+[0m20:12:13.880573 [debug] [Thread-1 (]: Using postgres connection "test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4"
+[0m20:12:13.881593 [debug] [Thread-4 (]: Began executing node test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603
+[0m20:12:13.886703 [debug] [Thread-3 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48"
+[0m20:12:13.887878 [debug] [Thread-1 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select skill_name
+from "job_market"."dbt_staging"."stg_job_skill_mentions"
+where skill_name is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:13.894190 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m20:12:13.895307 [debug] [Thread-2 (]: Using postgres connection "test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264"
+[0m20:12:13.892759 [debug] [Thread-4 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603"
+[0m20:12:13.896652 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select snapshot_date
+from "job_market"."dbt_staging"."stg_job_skill_mentions"
+where snapshot_date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:13.897867 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m20:12:13.899561 [debug] [Thread-3 (]: Using postgres connection "test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48"
+[0m20:12:13.901879 [debug] [Thread-3 (]: On test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select job_id
+from "job_market"."dbt_staging"."stg_normalized_jobs"
+where job_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:13.900876 [debug] [Thread-4 (]: Using postgres connection "test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603"
+[0m20:12:13.903651 [debug] [Thread-4 (]: On test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select run_id
+from "job_market"."dbt_staging"."stg_normalized_jobs"
+where run_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:13.902732 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m20:12:13.904713 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m20:12:13.936910 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.039 seconds
+[0m20:12:13.941136 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264: ROLLBACK
+[0m20:12:13.938258 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.044 seconds
+[0m20:12:13.942136 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.039 seconds
+[0m20:12:13.942953 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.038 seconds
+[0m20:12:13.943929 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264: Close
+[0m20:12:13.946631 [debug] [Thread-1 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4: ROLLBACK
+[0m20:12:13.949047 [debug] [Thread-3 (]: On test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48: ROLLBACK
+[0m20:12:13.951547 [debug] [Thread-4 (]: On test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603: ROLLBACK
+[0m20:12:13.954623 [debug] [Thread-1 (]: On test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4: Close
+[0m20:12:13.953728 [info ] [Thread-2 (]: 6 of 16 PASS not_null_stg_job_skill_mentions_snapshot_date ..................... [[32mPASS[0m in 0.13s]
+[0m20:12:13.957937 [debug] [Thread-2 (]: Finished running node test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264
+[0m20:12:13.956533 [debug] [Thread-4 (]: On test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603: Close
+[0m20:12:13.960608 [debug] [Thread-2 (]: Began running node test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595
+[0m20:12:13.955869 [debug] [Thread-3 (]: On test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48: Close
+[0m20:12:13.959381 [info ] [Thread-1 (]: 5 of 16 PASS not_null_stg_job_skill_mentions_skill_name ........................ [[32mPASS[0m in 0.15s]
+[0m20:12:13.962219 [info ] [Thread-2 (]: 9 of 16 START test not_null_stg_normalized_jobs_source ......................... [RUN]
+[0m20:12:13.963736 [info ] [Thread-4 (]: 8 of 16 PASS not_null_stg_normalized_jobs_run_id ............................... [[32mPASS[0m in 0.12s]
+[0m20:12:13.967522 [debug] [Thread-1 (]: Finished running node test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4
+[0m20:12:13.965453 [info ] [Thread-3 (]: 7 of 16 PASS not_null_stg_normalized_jobs_job_id ............................... [[32mPASS[0m in 0.14s]
+[0m20:12:13.969170 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_job_skill_mentions_snapshot_date.e4a3ba7264, now test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595)
+[0m20:12:13.970804 [debug] [Thread-4 (]: Finished running node test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603
+[0m20:12:13.972050 [debug] [Thread-1 (]: Began running node test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c
+[0m20:12:13.973355 [debug] [Thread-3 (]: Finished running node test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48
+[0m20:12:13.974191 [debug] [Thread-2 (]: Began compiling node test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595
+[0m20:12:13.975269 [debug] [Thread-4 (]: Began running node test.tech_job_market.not_null_top_skills_jobs_count.5857946209
+[0m20:12:13.978046 [debug] [Thread-3 (]: Began running node test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856
+[0m20:12:13.976808 [info ] [Thread-1 (]: 10 of 16 START test not_null_stg_normalized_jobs_title ......................... [RUN]
+[0m20:12:13.988061 [debug] [Thread-2 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595"
+[0m20:12:13.989236 [info ] [Thread-4 (]: 11 of 16 START test not_null_top_skills_jobs_count ............................. [RUN]
+[0m20:12:13.993176 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_normalized_jobs_run_id.38c11ab603, now test.tech_job_market.not_null_top_skills_jobs_count.5857946209)
+[0m20:12:13.990194 [info ] [Thread-3 (]: 12 of 16 START test not_null_top_skills_pct_of_jobs ............................ [RUN]
+[0m20:12:13.996186 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_normalized_jobs_job_id.829a3aaf48, now test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856)
+[0m20:12:13.991415 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_job_skill_mentions_skill_name.78a43a3bf4, now test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c)
+[0m20:12:13.994438 [debug] [Thread-4 (]: Began compiling node test.tech_job_market.not_null_top_skills_jobs_count.5857946209
+[0m20:12:13.997605 [debug] [Thread-3 (]: Began compiling node test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856
+[0m20:12:13.998917 [debug] [Thread-1 (]: Began compiling node test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c
+[0m20:12:14.009728 [debug] [Thread-4 (]: Writing injected SQL for node "test.tech_job_market.not_null_top_skills_jobs_count.5857946209"
+[0m20:12:14.010977 [debug] [Thread-2 (]: Began executing node test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595
+[0m20:12:14.021395 [debug] [Thread-3 (]: Writing injected SQL for node "test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856"
+[0m20:12:14.029243 [debug] [Thread-1 (]: Writing injected SQL for node "test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c"
+[0m20:12:14.033933 [debug] [Thread-2 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595"
+[0m20:12:14.036779 [debug] [Thread-1 (]: Began executing node test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c
+[0m20:12:14.042552 [debug] [Thread-1 (]: Writing runtime sql for node "test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c"
+[0m20:12:14.038093 [debug] [Thread-4 (]: Began executing node test.tech_job_market.not_null_top_skills_jobs_count.5857946209
+[0m20:12:14.048115 [debug] [Thread-4 (]: Writing runtime sql for node "test.tech_job_market.not_null_top_skills_jobs_count.5857946209"
+[0m20:12:14.049303 [debug] [Thread-3 (]: Began executing node test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856
+[0m20:12:14.055388 [debug] [Thread-3 (]: Writing runtime sql for node "test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856"
+[0m20:12:14.050261 [debug] [Thread-2 (]: Using postgres connection "test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595"
+[0m20:12:14.057641 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select source
+from "job_market"."dbt_staging"."stg_normalized_jobs"
+where source is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:14.058462 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m20:12:14.056834 [debug] [Thread-1 (]: Using postgres connection "test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c"
+[0m20:12:14.060782 [debug] [Thread-1 (]: On test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select title
+from "job_market"."dbt_staging"."stg_normalized_jobs"
+where title is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:14.062816 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m20:12:14.059437 [debug] [Thread-4 (]: Using postgres connection "test.tech_job_market.not_null_top_skills_jobs_count.5857946209"
+[0m20:12:14.062041 [debug] [Thread-3 (]: Using postgres connection "test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856"
+[0m20:12:14.065097 [debug] [Thread-3 (]: On test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select pct_of_jobs
+from "job_market"."dbt_marts"."top_skills"
+where pct_of_jobs is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:14.065866 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m20:12:14.064042 [debug] [Thread-4 (]: On test.tech_job_market.not_null_top_skills_jobs_count.5857946209: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_top_skills_jobs_count.5857946209"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select jobs_count
+from "job_market"."dbt_marts"."top_skills"
+where jobs_count is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:14.067029 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m20:12:14.091965 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.033 seconds
+[0m20:12:14.095815 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595: ROLLBACK
+[0m20:12:14.097141 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.034 seconds
+[0m20:12:14.100429 [debug] [Thread-1 (]: On test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c: ROLLBACK
+[0m20:12:14.097988 [debug] [Thread-2 (]: On test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595: Close
+[0m20:12:14.103494 [debug] [Thread-1 (]: On test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c: Close
+[0m20:12:14.102607 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.036 seconds
+[0m20:12:14.101746 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.036 seconds
+[0m20:12:14.104742 [info ] [Thread-2 (]: 9 of 16 PASS not_null_stg_normalized_jobs_source ............................... [[32mPASS[0m in 0.14s]
+[0m20:12:14.107554 [debug] [Thread-4 (]: On test.tech_job_market.not_null_top_skills_jobs_count.5857946209: ROLLBACK
+[0m20:12:14.111774 [debug] [Thread-3 (]: On test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856: ROLLBACK
+[0m20:12:14.108619 [info ] [Thread-1 (]: 10 of 16 PASS not_null_stg_normalized_jobs_title ............................... [[32mPASS[0m in 0.12s]
+[0m20:12:14.115304 [debug] [Thread-1 (]: Finished running node test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c
+[0m20:12:14.113798 [debug] [Thread-2 (]: Finished running node test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595
+[0m20:12:14.116203 [debug] [Thread-1 (]: Began running node test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0
+[0m20:12:14.117147 [debug] [Thread-3 (]: On test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856: Close
+[0m20:12:14.117889 [debug] [Thread-4 (]: On test.tech_job_market.not_null_top_skills_jobs_count.5857946209: Close
+[0m20:12:14.118836 [debug] [Thread-2 (]: Began running node test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565
+[0m20:12:14.119860 [info ] [Thread-1 (]: 13 of 16 START test not_null_top_skills_skill_name ............................. [RUN]
+[0m20:12:14.122064 [info ] [Thread-3 (]: 12 of 16 PASS not_null_top_skills_pct_of_jobs .................................. [[32mPASS[0m in 0.13s]
+[0m20:12:14.129042 [debug] [Thread-3 (]: Finished running node test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856
+[0m20:12:14.125185 [info ] [Thread-2 (]: 14 of 16 START test not_null_top_skills_skill_rank ............................. [RUN]
+[0m20:12:14.123365 [info ] [Thread-4 (]: 11 of 16 PASS not_null_top_skills_jobs_count ................................... [[32mPASS[0m in 0.13s]
+[0m20:12:14.126519 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_normalized_jobs_title.750603837c, now test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0)
+[0m20:12:14.130664 [debug] [Thread-3 (]: Began running node test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b
+[0m20:12:14.131810 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_stg_normalized_jobs_source.6f517e2595, now test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565)
+[0m20:12:14.133210 [debug] [Thread-4 (]: Finished running node test.tech_job_market.not_null_top_skills_jobs_count.5857946209
+[0m20:12:14.134228 [debug] [Thread-1 (]: Began compiling node test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0
+[0m20:12:14.136057 [debug] [Thread-2 (]: Began compiling node test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565
+[0m20:12:14.135133 [info ] [Thread-3 (]: 15 of 16 START test not_null_top_skills_snapshot_date .......................... [RUN]
+[0m20:12:14.137372 [debug] [Thread-4 (]: Began running node test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9
+[0m20:12:14.155905 [debug] [Thread-2 (]: Writing injected SQL for node "test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565"
+[0m20:12:14.160277 [debug] [Thread-1 (]: Writing injected SQL for node "test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0"
+[0m20:12:14.161601 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_top_skills_pct_of_jobs.615656a856, now test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b)
+[0m20:12:14.164764 [debug] [Thread-3 (]: Began compiling node test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b
+[0m20:12:14.173945 [debug] [Thread-3 (]: Writing injected SQL for node "test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b"
+[0m20:12:14.162875 [info ] [Thread-4 (]: 16 of 16 START test not_null_top_skills_total_jobs ............................. [RUN]
+[0m20:12:14.175378 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.tech_job_market.not_null_top_skills_jobs_count.5857946209, now test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9)
+[0m20:12:14.176365 [debug] [Thread-4 (]: Began compiling node test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9
+[0m20:12:14.184878 [debug] [Thread-1 (]: Began executing node test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0
+[0m20:12:14.191197 [debug] [Thread-1 (]: Writing runtime sql for node "test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0"
+[0m20:12:14.196741 [debug] [Thread-3 (]: Began executing node test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b
+[0m20:12:14.195425 [debug] [Thread-4 (]: Writing injected SQL for node "test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9"
+[0m20:12:14.197553 [debug] [Thread-2 (]: Began executing node test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565
+[0m20:12:14.207028 [debug] [Thread-2 (]: Writing runtime sql for node "test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565"
+[0m20:12:14.202103 [debug] [Thread-3 (]: Writing runtime sql for node "test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b"
+[0m20:12:14.208866 [debug] [Thread-1 (]: Using postgres connection "test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0"
+[0m20:12:14.210037 [debug] [Thread-1 (]: On test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select skill_name
+from "job_market"."dbt_marts"."top_skills"
+where skill_name is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:14.210874 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m20:12:14.212717 [debug] [Thread-2 (]: Using postgres connection "test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565"
+[0m20:12:14.213899 [debug] [Thread-3 (]: Using postgres connection "test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b"
+[0m20:12:14.214825 [debug] [Thread-4 (]: Began executing node test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9
+[0m20:12:14.215805 [debug] [Thread-2 (]: On test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select skill_rank
+from "job_market"."dbt_marts"."top_skills"
+where skill_rank is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:14.217163 [debug] [Thread-3 (]: On test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select snapshot_date
+from "job_market"."dbt_marts"."top_skills"
+where snapshot_date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:14.222458 [debug] [Thread-4 (]: Writing runtime sql for node "test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9"
+[0m20:12:14.223570 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m20:12:14.224442 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m20:12:14.227788 [debug] [Thread-4 (]: Using postgres connection "test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9"
+[0m20:12:14.229002 [debug] [Thread-4 (]: On test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9: /* {"app": "dbt", "dbt_version": "1.12.0b3", "profile_name": "tech_job_market", "target_name": "dev", "node_id": "test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select total_jobs
+from "job_market"."dbt_marts"."top_skills"
+where total_jobs is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:12:14.230117 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m20:12:14.242701 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.032 seconds
+[0m20:12:14.246753 [debug] [Thread-1 (]: On test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0: ROLLBACK
+[0m20:12:14.248808 [debug] [Thread-1 (]: On test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0: Close
+[0m20:12:14.250716 [info ] [Thread-1 (]: 13 of 16 PASS not_null_top_skills_skill_name ................................... [[32mPASS[0m in 0.12s]
+[0m20:12:14.252837 [debug] [Thread-1 (]: Finished running node test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0
+[0m20:12:14.257965 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.034 seconds
+[0m20:12:14.261953 [debug] [Thread-2 (]: On test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565: ROLLBACK
+[0m20:12:14.264899 [debug] [Thread-2 (]: On test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565: Close
+[0m20:12:14.266876 [info ] [Thread-2 (]: 14 of 16 PASS not_null_top_skills_skill_rank ................................... [[32mPASS[0m in 0.13s]
+[0m20:12:14.269653 [debug] [Thread-2 (]: Finished running node test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565
+[0m20:12:14.270861 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.046 seconds
+[0m20:12:14.274646 [debug] [Thread-3 (]: On test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b: ROLLBACK
+[0m20:12:14.272153 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.042 seconds
+[0m20:12:14.278640 [debug] [Thread-4 (]: On test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9: ROLLBACK
+[0m20:12:14.279941 [debug] [Thread-3 (]: On test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b: Close
+[0m20:12:14.282607 [debug] [Thread-4 (]: On test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9: Close
+[0m20:12:14.281811 [info ] [Thread-3 (]: 15 of 16 PASS not_null_top_skills_snapshot_date ................................ [[32mPASS[0m in 0.12s]
+[0m20:12:14.284513 [debug] [Thread-3 (]: Finished running node test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b
+[0m20:12:14.286032 [info ] [Thread-4 (]: 16 of 16 PASS not_null_top_skills_total_jobs ................................... [[32mPASS[0m in 0.11s]
+[0m20:12:14.288086 [debug] [Thread-4 (]: Finished running node test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9
+[0m20:12:14.291189 [debug] [MainThread]: On master: COMMIT
+[0m20:12:14.292182 [debug] [MainThread]: Using postgres connection "master"
+[0m20:12:14.293281 [debug] [MainThread]: On master: COMMIT
+[0m20:12:14.294084 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m20:12:14.324024 [debug] [MainThread]: SQL status: COMMIT in 0.030 seconds
+[0m20:12:14.325280 [debug] [MainThread]: On master: Close
+[0m20:12:14.326447 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m20:12:14.327332 [debug] [MainThread]: Connection 'list_job_market_dbt_reference' was properly closed.
+[0m20:12:14.327873 [debug] [MainThread]: Connection 'list_job_market_dbt_marts' was properly closed.
+[0m20:12:14.328311 [debug] [MainThread]: Connection 'list_job_market_dbt_staging' was properly closed.
+[0m20:12:14.328998 [debug] [MainThread]: Connection 'test.tech_job_market.not_null_top_skills_skill_name.3b22250ee0' was properly closed.
+[0m20:12:14.329473 [debug] [MainThread]: Connection 'test.tech_job_market.not_null_top_skills_snapshot_date.81748bf81b' was properly closed.
+[0m20:12:14.329933 [debug] [MainThread]: Connection 'test.tech_job_market.not_null_top_skills_total_jobs.fdf2cdeea9' was properly closed.
+[0m20:12:14.330374 [debug] [MainThread]: Connection 'test.tech_job_market.not_null_top_skills_skill_rank.3b71cd9565' was properly closed.
+[0m20:12:14.331007 [info ] [MainThread]: 
+[0m20:12:14.331977 [info ] [MainThread]: Finished running 16 data tests in 0 hours 0 minutes and 1.15 seconds (1.15s).
+[0m20:12:14.338317 [debug] [MainThread]: Command end result
+[0m20:12:14.403088 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\manifest.json
+[0m20:12:14.411482 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\semantic_manifest.json
+[0m20:12:14.418862 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\osi_document.json
+[0m20:12:14.441237 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\Kevin\tech-job-market-pipeline\dbt\target\run_results.json
+[0m20:12:14.442462 [info ] [MainThread]: 
+[0m20:12:14.443731 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m20:12:14.444691 [info ] [MainThread]: 
+[0m20:12:14.445645 [info ] [MainThread]: Done. PASS=16 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=16
+[0m20:12:14.447648 [debug] [MainThread]: Command `dbt test` succeeded at 20:12:14.447433 after 3.82 seconds
+[0m20:12:14.448382 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E96582EB10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E96634C680>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E96634C050>]}
+[0m20:12:14.449054 [debug] [MainThread]: Flushing usage events
+[0m20:12:15.465871 [debug] [MainThread]: An error was encountered while trying to flush usage events

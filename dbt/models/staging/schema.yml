@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_normalized_jobs
+    description: "Staging model for normalized job postings loaded by the Python ingestion pipeline."
+    columns:
+      - name: job_id
+        tests:
+          - not_null
+      - name: source
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["remoteok", "arbeitnow"]
+      - name: title
+        tests:
+          - not_null
+      - name: run_id
+        tests:
+          - not_null
+
+  - name: stg_job_skill_mentions
+    description: "Staging model for detected skill mentions per job posting."
+    columns:
+      - name: job_id
+        tests:
+          - not_null
+      - name: skill_name
+        tests:
+          - not_null
+      - name: skill_category
+        tests:
+          - not_null
+      - name: snapshot_date
+        tests:
+          - not_null
+      - name: run_id
+        tests:
+          - not_null

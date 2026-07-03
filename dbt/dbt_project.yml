@@ -1,0 +1,28 @@
+name: "tech_job_market"
+version: "1.0.0"
+config-version: 2
+
+profile: "tech_job_market"
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  tech_job_market:
+    staging:
+      +schema: staging
+      +materialized: view
+    gold:
+      +schema: marts
+      +materialized: view
+
+seeds:
+  tech_job_market:
+    +schema: reference
