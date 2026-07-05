@@ -1,22 +1,35 @@
+# Virtual environment
 .venv/
+
+# Python cache
 __pycache__/
+*.pyc
 .pytest_cache/
 .ruff_cache/
 
+# Environment variables
 .env
-data/bronze/
-data/normalized/
-data/silver/
-data/gold/
 
-data/skill_mentions/
-data/bronze/
-data/normalized/
-data/skill_mentions/
-data/silver/
-data/gold/
+# VS Code local settings
+.vscode/
 
-*.pyc
+# OS files
 .DS_Store
 
-.vscode/
+# Pipeline generated data
+data/bronze/
+data/normalized/
+data/silver/
+data/gold/
+data/skill_mentions/
+
+# Generated reports
+reports/generated/
+
+# Airflow logs
+logs/
+
+# dbt generated artifacts
+dbt/logs/
+dbt/target/
+dbt/.user.yml
