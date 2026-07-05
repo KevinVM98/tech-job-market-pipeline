@@ -10,8 +10,9 @@ with DAG(
     dag_id="job_market_daily_pipeline",
     description="Run the Tech Job Market Intelligence pipeline and dbt build.",
     start_date=datetime(2026, 1, 1),
-    schedule_interval=None,
+    schedule_interval="0 14 * * *",
     catchup=False,
+    max_active_runs=1,
     tags=["data-engineering", "job-market", "dbt"],
 ) as dag:
     init_postgres = BashOperator(
