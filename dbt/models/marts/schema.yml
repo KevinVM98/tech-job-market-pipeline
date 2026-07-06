@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: latest_successful_run
+    description: "Latest successful pipeline run where all expected sources completed successfully."
+    columns:
+      - name: run_id
+        tests:
+          - not_null
+          - unique
+      - name: started_at
+        tests:
+          - not_null
+      - name: finished_at
+        tests:
+          - not_null
+
+  - name: latest_skill_demand
+    description: "Skill demand metrics for the latest successful pipeline run."
+    columns:
+      - name: run_id
+        tests:
+          - not_null
+      - name: skill_name
+        tests:
+          - not_null
+      - name: jobs_count
+        tests:
+          - not_null
+      - name: total_jobs
+        tests:
+          - not_null
+      - name: pct_of_jobs
+        tests:
+          - not_null
+
+  - name: latest_jobs
+    description: "Normalized jobs from the latest successful pipeline run."
+    columns:
+      - name: run_id
+        tests:
+          - not_null
+      - name: job_id
+        tests:
+          - not_null
+      - name: source
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['remoteok', 'arbeitnow']
+
+  - name: daily_successful_runs
+    description: "One successful pipeline run per day, selecting the latest successful run for each date."
+    columns:
+      - name: run_id
+        tests:
+          - not_null
+          - unique
+      - name: run_date
+        tests:
+          - not_null
+      - name: source_count
+        tests:
+          - not_null
+      - name: successful_sources
+        tests:
+          - not_null
+      - name: finished_at
+        tests:
+          - not_null
+
+  - name: daily_skill_demand_history
+    description: "Daily historical skill demand using the latest successful run for each day."
+    columns:
+      - name: run_date
+        tests:
+          - not_null
+      - name: run_id
+        tests:
+          - not_null
+      - name: skill_name
+        tests:
+          - not_null
+      - name: skill_category
+        tests:
+          - not_null
+      - name: jobs_count
+        tests:
+          - not_null
+      - name: total_jobs
+        tests:
+          - not_null
+      - name: pct_of_jobs
+        tests:
+          - not_null
+
+  - name: daily_job_volume_history
+    description: "Daily historical job volume by source using the latest successful run for each day."
+    columns:
+      - name: run_date
+        tests:
+          - not_null
+      - name: run_id
+        tests:
+          - not_null
+      - name: source
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['remoteok', 'arbeitnow']
+      - name: jobs_count
+        tests:
+          - not_null
+
+  - name: daily_skill_demand_by_source_history
+    description: "Daily historical skill demand by source using the latest successful run for each day."
+    columns:
+      - name: run_date
+        tests:
+          - not_null
+      - name: run_id
+        tests:
+          - not_null
+      - name: source
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['remoteok', 'arbeitnow']
+      - name: skill_name
+        tests:
+          - not_null
+      - name: skill_category
+        tests:
+          - not_null
+      - name: jobs_count
+        tests:
+          - not_null
+      - name: total_jobs
+        tests:
+          - not_null
+      - name: pct_of_jobs
+        tests:
+          - not_null
