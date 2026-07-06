@@ -8,9 +8,11 @@ models:
         tests:
           - not_null
           - unique
+
       - name: started_at
         tests:
           - not_null
+
       - name: finished_at
         tests:
           - not_null
@@ -21,15 +23,23 @@ models:
       - name: run_id
         tests:
           - not_null
+
       - name: skill_name
         tests:
           - not_null
+
+      - name: skill_category
+        tests:
+          - not_null
+
       - name: jobs_count
         tests:
           - not_null
+
       - name: total_jobs
         tests:
           - not_null
+
       - name: pct_of_jobs
         tests:
           - not_null
@@ -40,15 +50,21 @@ models:
       - name: run_id
         tests:
           - not_null
+
       - name: job_id
         tests:
           - not_null
+
       - name: source
         tests:
           - not_null
           - accepted_values:
               arguments:
                 values: ['remoteok', 'arbeitnow']
+
+      - name: title
+        tests:
+          - not_null
 
   - name: daily_successful_runs
     description: "One successful pipeline run per day, selecting the latest successful run for each date."
@@ -57,15 +73,20 @@ models:
         tests:
           - not_null
           - unique
+
       - name: run_date
         tests:
           - not_null
+          - unique
+
       - name: source_count
         tests:
           - not_null
+
       - name: successful_sources
         tests:
           - not_null
+
       - name: finished_at
         tests:
           - not_null
@@ -76,21 +97,27 @@ models:
       - name: run_date
         tests:
           - not_null
+
       - name: run_id
         tests:
           - not_null
+
       - name: skill_name
         tests:
           - not_null
+
       - name: skill_category
         tests:
           - not_null
+
       - name: jobs_count
         tests:
           - not_null
+
       - name: total_jobs
         tests:
           - not_null
+
       - name: pct_of_jobs
         tests:
           - not_null
@@ -101,15 +128,18 @@ models:
       - name: run_date
         tests:
           - not_null
+
       - name: run_id
         tests:
           - not_null
+
       - name: source
         tests:
           - not_null
           - accepted_values:
               arguments:
                 values: ['remoteok', 'arbeitnow']
+
       - name: jobs_count
         tests:
           - not_null
@@ -120,27 +150,34 @@ models:
       - name: run_date
         tests:
           - not_null
+
       - name: run_id
         tests:
           - not_null
+
       - name: source
         tests:
           - not_null
           - accepted_values:
               arguments:
                 values: ['remoteok', 'arbeitnow']
+
       - name: skill_name
         tests:
           - not_null
+
       - name: skill_category
         tests:
           - not_null
+
       - name: jobs_count
         tests:
           - not_null
+
       - name: total_jobs
         tests:
           - not_null
+
       - name: pct_of_jobs
         tests:
           - not_null
